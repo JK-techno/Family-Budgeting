@@ -5,20 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>FAMILY EXPENSE TRACKER</title>
 
-  <!-- Meta Tag Dukungan Tampilan Aplikasi Layar Utama HP (iPhone & Android) -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Family Budget" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#26383a" />
 
-  <!-- Ikon Aplikasi Inline SVG (Favicon & Apple Touch Icon) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2326383a'/%3E%3Crect x='22' y='36' width='84' height='60' rx='12' fill='%23355e58' stroke='%23dfeae7' stroke-width='4'/%3E%3Cpath d='M22 52h84' stroke='%23dfeae7' stroke-width='4'/%3E%3Crect x='76' y='62' width='22' height='16' rx='6' fill='%23f4f3ef'/%3E%3Ccircle cx='85' cy='70' r='3.5' fill='%2326383a'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%2326383a'/%3E%3Crect x='32' y='52' width='116' height='82' rx='16' fill='%23355e58' stroke='%23dfeae7' stroke-width='5'/%3E%3Cpath d='M32 74h116' stroke='%23dfeae7' stroke-width='5'/%3E%3Crect x='106' y='88' width='32' height='22' rx='8' fill='%23f4f3ef'/%3E%3Ccircle cx='119' cy='99' r='4.5' fill='%2326383a'/%3E%3C/svg%3E" />
 
   <style>
     :root {
-      /* Palet Matte Anti-Silau & Profesional (Soft Warm Stone / Calm Sage Forest) */
       --bg: #e7e5df;
       --card: #f4f3ef;
       --card-elevated: #eeece6;
@@ -37,7 +34,6 @@
       --text: #222928;
       --muted: #5c6664;
 
-      /* 8 Aksen Harmonis Lembut */
       --accent-teal: #355e58;
       --accent-teal-soft: #dfeae7;
       --accent-blue: #46637d;
@@ -87,9 +83,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* =====================================================================
-       HEADER RAMPING, RATA TENGAH & LEGA DI HP
-       ===================================================================== */
     .topbar {
       width: 100%;
       max-width: 100%;
@@ -116,17 +109,6 @@
       min-width: 0;
     }
 
-    .brand {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
     .brand h1 {
       font-size: clamp(1.05rem, 4.1vw, 1.38rem);
       font-weight: 800;
@@ -134,23 +116,16 @@
       text-transform: uppercase;
       color: #f8f7f4;
       line-height: 1.2;
-      overflow-wrap: break-word;
-      word-break: break-word;
     }
 
     .brand p {
       font-size: 0.72rem;
       color: #cbd5d3;
       margin-top: 2px;
-      max-width: 540px;
-      overflow-wrap: break-word;
-      word-break: break-word;
     }
 
     .header-controls-row {
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -167,8 +142,6 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       padding: 6px 10px;
       border-radius: var(--radius-sm);
-      max-width: 100%;
-      min-width: 0;
     }
 
     .month-box label {
@@ -187,11 +160,9 @@
       outline: none;
       cursor: pointer;
       color-scheme: dark;
-      width: auto;
-      max-width: 100%;
-      min-width: 0;
       padding: 0;
-      -webkit-appearance: none;
+      height: auto;
+      width: auto;
     }
 
     .cycle-range-pill {
@@ -208,16 +179,12 @@
       border-radius: 999px;
       cursor: pointer;
       transition: background-color 0.15s;
-      max-width: 100%;
     }
 
     .cycle-range-pill:hover {
       background: rgba(156, 102, 49, 0.62);
     }
 
-    /* =====================================================================
-       BUTTONS (FLUID & TOUCH FRIENDLY)
-       ===================================================================== */
     button, .btn {
       font-family: inherit;
       font-size: 0.78rem;
@@ -235,8 +202,6 @@
       max-width: 100%;
       min-width: 0;
       text-align: center;
-      overflow-wrap: break-word;
-      word-break: break-word;
     }
 
     button:active {
@@ -315,7 +280,6 @@
       padding: 10px 14px;
       font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 0.01em;
     }
 
     .btn-see-more:hover {
@@ -323,9 +287,6 @@
       border-color: var(--primary);
     }
 
-    /* =====================================================================
-       CONTAINER & SYMMETRIC MOBILE-SAFE GRID
-       ===================================================================== */
     .container {
       width: 100%;
       max-width: 1120px;
@@ -334,11 +295,8 @@
       min-width: 0;
     }
 
-    /* Banner Setup Siklus Pembukuan */
     .cycle-setup-banner {
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
       background: var(--card);
       border: 1px solid var(--border-strong);
       border-left: 4px solid var(--accent-ochre);
@@ -372,8 +330,6 @@
       font-size: 0.76rem;
       color: var(--muted);
       margin-top: 2px;
-      overflow-wrap: break-word;
-      word-break: break-word;
     }
 
     .cycle-setup-actions {
@@ -386,7 +342,6 @@
 
     .kpi-grid {
       width: 100%;
-      max-width: 100%;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
@@ -407,7 +362,6 @@
 
     .kpi-card {
       width: 100%;
-      max-width: 100%;
       min-width: 0;
       background: var(--card);
       border: 1px solid var(--border);
@@ -427,7 +381,6 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 6px;
-      min-width: 0;
     }
 
     .kpi-label {
@@ -436,8 +389,6 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
-      min-width: 0;
-      overflow-wrap: break-word;
     }
 
     .kpi-val {
@@ -445,25 +396,16 @@
       font-weight: 800;
       color: var(--text);
       letter-spacing: -0.02em;
-      overflow-wrap: break-word;
-      word-break: break-word;
     }
 
     .kpi-sub {
       font-size: 0.76rem;
       color: var(--muted);
       margin-top: 4px;
-      overflow-wrap: break-word;
-      word-break: break-word;
     }
 
-    /* =====================================================================
-       PANEL RATA-RATA PENGELUARAN (DAILY / WEEKLY / MONTHLY)
-       ===================================================================== */
     .avg-summary-card {
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
       background: var(--card);
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent-blue);
@@ -539,8 +481,6 @@
       font-size: 1.08rem;
       font-weight: 800;
       color: var(--text);
-      overflow-wrap: break-word;
-      word-break: break-word;
     }
 
     .avg-box-sub {
@@ -564,12 +504,8 @@
     .pill-ochre { background: var(--accent-ochre-soft); color: var(--accent-ochre); }
     .pill-danger { background: var(--danger-soft); color: var(--danger); }
 
-    /* =====================================================================
-       FLEXIBLE / REORDERABLE PAGE MODULES
-       ===================================================================== */
     .modules-stack {
       width: 100%;
-      max-width: 100%;
       display: flex;
       flex-direction: column;
       gap: 18px;
@@ -578,14 +514,12 @@
 
     .page-module {
       width: 100%;
-      max-width: 100%;
       min-width: 0;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 16px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
     .page-module.dragging {
@@ -600,8 +534,6 @@
 
     .module-header {
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -634,32 +566,18 @@
       cursor: grab;
       flex-shrink: 0;
       user-select: none;
-      margin-top: 1px;
-    }
-
-    .drag-handle:active {
-      cursor: grabbing;
-    }
-
-    .module-title-text {
-      min-width: 0;
-      flex: 1;
     }
 
     .module-title-text h2 {
       font-size: 1.02rem;
       font-weight: 800;
       color: var(--text);
-      overflow-wrap: break-word;
-      word-break: break-word;
     }
 
     .module-title-text p {
       font-size: 0.77rem;
       color: var(--muted);
       margin-top: 2px;
-      overflow-wrap: break-word;
-      word-break: break-word;
     }
 
     .module-controls {
@@ -670,12 +588,8 @@
       flex-shrink: 0;
     }
 
-    /* =====================================================================
-       FORM HORIZONTAL / COMPACT TOP LAYOUT
-       ===================================================================== */
     .expense-form-grid {
       width: 100%;
-      max-width: 100%;
       display: grid;
       grid-template-columns: 155px minmax(0, 1.2fr) minmax(0, 1.4fr) 165px auto;
       gap: 10px;
@@ -712,13 +626,8 @@
       gap: 6px;
     }
 
-    /* =====================================================================
-       DIAGRAM PIE PRESISI SIMETRIS & LEGENDA ANTI-TABRAKAN
-       ===================================================================== */
     .pie-summary-box {
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
       background: var(--input-bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -743,8 +652,6 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      width: 100%;
-      min-width: 0;
     }
 
     .pie-svg-wrap {
@@ -756,7 +663,6 @@
       align-items: center;
       justify-content: center;
       margin: 0 auto;
-      flex-shrink: 0;
     }
 
     .pie-svg-wrap svg {
@@ -783,7 +689,6 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
-      line-height: 1.2;
     }
 
     .pie-center-label strong {
@@ -791,7 +696,6 @@
       font-weight: 800;
       color: var(--text);
       margin-top: 3px;
-      line-height: 1.2;
       max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -800,7 +704,6 @@
 
     .pie-legend-wrap {
       width: 100%;
-      max-width: 100%;
       min-width: 0;
       display: flex;
       flex-direction: column;
@@ -821,7 +724,6 @@
       font-size: 0.88rem;
       font-weight: 800;
       color: var(--text);
-      line-height: 1.3;
     }
 
     .pie-legend-grid {
@@ -829,7 +731,6 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 7px;
       width: 100%;
-      min-width: 0;
     }
 
     @media (max-width: 540px) {
@@ -871,7 +772,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      min-width: 0;
     }
 
     .pie-val-group {
@@ -881,7 +781,6 @@
       gap: 6px;
       white-space: nowrap;
       flex-shrink: 0;
-      text-align: right;
     }
 
     .pie-pct-tag {
@@ -899,11 +798,8 @@
       font-size: 0.75rem;
     }
 
-    /* Filter Tabs */
     .filter-pills {
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
@@ -931,10 +827,8 @@
       border-color: var(--header-bg);
     }
 
-    /* Pos Cards Grid */
     .pos-grid {
       width: 100%;
-      max-width: 100%;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
@@ -954,7 +848,6 @@
 
     .pos-card {
       width: 100%;
-      max-width: 100%;
       min-width: 0;
       background: var(--card);
       border: 1px solid var(--border);
@@ -972,7 +865,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      min-width: 0;
     }
 
     .cat-tag {
@@ -981,9 +873,6 @@
       padding: 3px 8px;
       border-radius: 6px;
       display: inline-block;
-      max-width: 100%;
-      overflow-wrap: break-word;
-      word-break: break-word;
     }
 
     .pos-title {
@@ -991,8 +880,6 @@
       font-weight: 800;
       margin-top: 8px;
       color: var(--text);
-      overflow-wrap: break-word;
-      word-break: break-word;
     }
 
     .pos-metrics {
@@ -1001,7 +888,6 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      min-width: 0;
     }
 
     .metric-row {
@@ -1009,7 +895,6 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      min-width: 0;
     }
 
     .metric-row span:first-child {
@@ -1064,18 +949,15 @@
       gap: 6px;
       padding-top: 9px;
       border-top: 1px solid var(--border);
-      min-width: 0;
     }
 
     .order-btns {
       display: inline-flex;
       gap: 4px;
-      flex-shrink: 0;
     }
 
     .form-field {
       width: 100%;
-      max-width: 100%;
       min-width: 0;
       margin-bottom: 12px;
     }
@@ -1086,10 +968,8 @@
       font-weight: 700;
       color: var(--text);
       margin-bottom: 5px;
-      overflow-wrap: break-word;
     }
 
-    /* Kunci ukuran input & iOS Safari date picker agar tidak melebar keluar panel */
     input[type="text"],
     input[type="date"],
     input[type="number"],
@@ -1109,7 +989,6 @@
       outline: none;
       -webkit-appearance: none;
       appearance: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     select {
@@ -1119,21 +998,14 @@
       padding-right: 34px;
     }
 
-    input[type="date"]::-webkit-date-and-time-value {
-      text-align: left;
-    }
-
     input:focus,
     select:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(53, 94, 88, 0.15);
     }
 
-    /* Filter Bar Riwayat */
     .table-filters {
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
       gap: 8px;
@@ -1146,11 +1018,8 @@
       }
     }
 
-    /* Tabel Desktop & Kartu Transaksi Mobile (100% Bebas Terpotong) */
     .table-wrap {
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
       overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -1180,8 +1049,6 @@
       padding: 10px 11px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
-      overflow-wrap: break-word;
-      word-break: break-word;
     }
 
     tr:last-child td {
@@ -1198,16 +1065,12 @@
     .mobile-tx-list {
       display: none;
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
       flex-direction: column;
       gap: 10px;
     }
 
     .mobile-tx-card {
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
       background: var(--input-bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -1222,22 +1085,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      min-width: 0;
     }
 
     .mobile-tx-date {
       font-size: 0.74rem;
       font-weight: 600;
       color: var(--muted);
-      white-space: nowrap;
     }
 
     .mobile-tx-note {
       font-size: 0.86rem;
       font-weight: 600;
       color: var(--text);
-      overflow-wrap: break-word;
-      word-break: break-word;
     }
 
     .mobile-tx-bottom {
@@ -1247,7 +1106,6 @@
       gap: 8px;
       padding-top: 7px;
       border-top: 1px solid var(--border);
-      min-width: 0;
     }
 
     .mobile-tx-amount {
@@ -1275,20 +1133,15 @@
       border-radius: var(--radius-md);
     }
 
-    /* =====================================================================
-       FOOTER PANEL UTILITAS & CADANGAN DATA
-       ===================================================================== */
     .footer-shell {
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
       padding: 4px 14px 34px;
-      min-width: 0;
     }
 
     .footer-utility-card {
       width: 100%;
-      max-width: 100%;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -1313,7 +1166,6 @@
       border: 1px solid #c3d8d4;
       padding: 5px 13px;
       border-radius: 999px;
-      max-width: 100%;
     }
 
     .autobackup-dot {
@@ -1341,9 +1193,6 @@
       max-width: 540px;
     }
 
-    /* =====================================================================
-       MODALS & TOAST
-       ===================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1370,7 +1219,6 @@
       padding: 18px;
       max-height: 90vh;
       overflow-y: auto;
-      min-width: 0;
     }
 
     .modal-header {
@@ -1477,7 +1325,6 @@
       font-size: 0.8rem;
     }
 
-    /* Auto-Backup Snapshot List Inside Restore Modal */
     .snapshot-list {
       display: flex;
       flex-direction: column;
@@ -1564,7 +1411,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Print Styling untuk Laporan Visual + Pie Chart */
     @media print {
       body {
         background: #ffffff !important;
@@ -1590,10 +1436,8 @@
 </head>
 <body>
 
-  <!-- Toast Stack -->
   <div id="toastStack" class="toast-stack" aria-live="polite"></div>
 
-  <!-- Header Ramping & Fokus Kontrol Periode Utama -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -1617,10 +1461,8 @@
     </div>
   </header>
 
-  <!-- Main Container -->
   <main class="container">
 
-    <!-- Banner Pengaturan Siklus Pembukuan (Set Up Awal & Penarikan Transaksi) -->
     <section class="cycle-setup-banner" id="cycleSetupBanner">
       <div class="cycle-setup-info">
         <div class="cycle-setup-title">
@@ -1628,18 +1470,15 @@
           <span class="pill pill-ochre" id="bannerCycleBadge">Tgl 25 s/d Tgl 24 Bln Berikutnya</span>
         </div>
         <p class="cycle-setup-desc" id="bannerCycleDesc">
-          Periode buku <strong>2026-11</strong> mencakup transaksi <strong>25 Nov 2026 – 24 Des 2026</strong>. Saat masuk tanggal 1 Des, catatan dan pagu tidak akan hilang.
+          Periode buku <strong>2026-11</strong> mencakup transaksi <strong>25 Nov 2026 – 24 Des 2026</strong>.
         </p>
       </div>
       <div class="cycle-setup-actions">
-        <button type="button" class="btn-outline btn-sm" id="btnSyncMisplacedTx" title="Tarik transaksi dari buku periode lain yang tanggalnya masuk dalam rentang siklus aktif">
-          Tarik Transaksi Masuk Siklus
-        </button>
+        <button type="button" class="btn-outline btn-sm" id="btnSyncMisplacedTx">Tarik Transaksi Masuk Siklus</button>
         <button type="button" class="btn-primary btn-sm" id="btnBannerEditCycle">Atur Tgl Mulai Buku</button>
       </div>
     </section>
 
-    <!-- 4 KPI Cards -->
     <section class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-top">
@@ -1662,23 +1501,22 @@
       <div class="kpi-card ochre">
         <div class="kpi-top">
           <span class="kpi-label">Total Terpakai</span>
-          <span class="pill pill-ochre tabular" id="kpiSpentPctBadge">0%</span>
+          <span class="pill pill-ochre tabular" id="kpiSpentPctBadge">65%</span>
         </div>
-        <div class="kpi-val tabular" id="kpiTotalSpent">Rp0</div>
-        <div class="kpi-sub tabular" id="kpiTxCountNote">0 transaksi tercatat</div>
+        <div class="kpi-val tabular" id="kpiTotalSpent">Rp11.760.191</div>
+        <div class="kpi-sub tabular" id="kpiTxCountNote">15 transaksi tercatat</div>
       </div>
 
       <div class="kpi-card teal" id="kpiRemCard">
         <div class="kpi-top">
           <span class="kpi-label">Sisa Pagu Periode Ini</span>
-          <span class="pill pill-teal tabular" id="kpiRemPctBadge">100%</span>
+          <span class="pill pill-teal tabular" id="kpiRemPctBadge">35%</span>
         </div>
-        <div class="kpi-val tabular" id="kpiTotalRemaining" style="color: var(--accent-teal);">Rp18.000.000</div>
+        <div class="kpi-val tabular" id="kpiTotalRemaining" style="color: var(--accent-teal);">Rp6.239.809</div>
         <div class="kpi-sub" id="kpiRemStatus">Aman terkendali</div>
       </div>
     </section>
 
-    <!-- Kartu Rata-Rata Pengeluaran (Daily, Weekly, Monthly) -->
     <section class="avg-summary-card" aria-label="Rata-rata Pengeluaran">
       <div class="avg-header">
         <div class="avg-title">
@@ -1692,36 +1530,34 @@
         <div class="avg-box">
           <div class="avg-box-top">
             <span class="avg-box-label">Rata-Rata Harian (Daily)</span>
-            <span class="pill pill-teal" id="avgDailyElapsedTag">Berjalan</span>
+            <span class="pill pill-teal" id="avgDailyElapsedTag">6 Hr Berjalan</span>
           </div>
-          <div class="avg-box-val tabular" id="avgDailyVal">Rp0 / hari</div>
-          <div class="avg-box-sub tabular" id="avgDailySub">Batas aman harian: Rp0 / hari</div>
+          <div class="avg-box-val tabular" id="avgDailyVal">Rp1.960.032 / hari</div>
+          <div class="avg-box-sub tabular" id="avgDailySub">Jatah harian pagu: Rp600.000 • Sisa aman: Rp249.592/hr</div>
         </div>
 
         <div class="avg-box">
           <div class="avg-box-top">
             <span class="avg-box-label">Rata-Rata Mingguan (Weekly)</span>
-            <span class="pill pill-blue" id="avgWeeklyTag">Per 7 Hari</span>
+            <span class="pill pill-blue" id="avgWeeklyTag">4.3 Minggu</span>
           </div>
-          <div class="avg-box-val tabular" id="avgWeeklyVal">Rp0 / minggu</div>
-          <div class="avg-box-sub tabular" id="avgWeeklySub">Batas aman mingguan: Rp0 / minggu</div>
+          <div class="avg-box-val tabular" id="avgWeeklyVal">Rp13.720.223 / minggu</div>
+          <div class="avg-box-sub tabular" id="avgWeeklySub">Jatah mingguan pagu: Rp4.200.000 / minggu</div>
         </div>
 
         <div class="avg-box">
           <div class="avg-box-top">
             <span class="avg-box-label">Rata-Rata Bulanan (Monthly)</span>
-            <span class="pill pill-ochre" id="avgMonthlyTag">1 Siklus</span>
+            <span class="pill pill-ochre" id="avgMonthlyTag">65% Pagu</span>
           </div>
-          <div class="avg-box-val tabular" id="avgMonthlyVal">Rp0 / bulan</div>
-          <div class="avg-box-sub tabular" id="avgMonthlySub">Pagu bulanan: Rp0 • Sisa: Rp0</div>
+          <div class="avg-box-val tabular" id="avgMonthlyVal">Rp11.760.191 / bulan</div>
+          <div class="avg-box-sub tabular" id="avgMonthlySub">Pagu: Rp18.000.000 • Pemasukan bulanan: Rp18.000.000</div>
         </div>
       </div>
     </section>
 
-    <!-- Kontainer Bagian Fleksibel (Bisa Digeser Naik/Turun atau Drag-and-Drop) -->
     <div class="modules-stack" id="modulesContainer">
 
-      <!-- MODUL 1 (DEFAULT PALING ATAS): Catat Pengeluaran Harian -->
       <section class="page-module" id="module-expense-form" data-module-id="expense-form" draggable="true">
         <div class="module-header">
           <div class="module-title-wrap">
@@ -1732,8 +1568,8 @@
             </div>
           </div>
           <div class="module-controls">
-            <button type="button" class="btn-outline btn-sm" data-mod-up="expense-form" title="Geser bagian ke atas">&uarr; Naik</button>
-            <button type="button" class="btn-outline btn-sm" data-mod-down="expense-form" title="Geser bagian ke bawah">&darr; Turun</button>
+            <button type="button" class="btn-outline btn-sm" data-mod-up="expense-form">&uarr; Naik</button>
+            <button type="button" class="btn-outline btn-sm" data-mod-down="expense-form">&darr; Turun</button>
           </div>
         </div>
 
@@ -1771,7 +1607,6 @@
         </div>
       </section>
 
-      <!-- MODUL 2: Rincian & Sisa Pagu per Pos + Diagram Pie -->
       <section class="page-module" id="module-pos-summary" data-module-id="pos-summary" draggable="true">
         <div class="module-header">
           <div class="module-title-wrap">
@@ -1783,12 +1618,11 @@
           </div>
           <div class="module-controls">
             <button type="button" class="btn-primary btn-sm" id="btnAddNewPos">+ Tambah Pos</button>
-            <button type="button" class="btn-outline btn-sm" data-mod-up="pos-summary" title="Geser bagian ke atas">&uarr; Naik</button>
-            <button type="button" class="btn-outline btn-sm" data-mod-down="pos-summary" title="Geser bagian ke bawah">&darr; Turun</button>
+            <button type="button" class="btn-outline btn-sm" data-mod-up="pos-summary">&uarr; Naik</button>
+            <button type="button" class="btn-outline btn-sm" data-mod-down="pos-summary">&darr; Turun</button>
           </div>
         </div>
 
-        <!-- Ringkasan Visual Diagram Pie Presisi -->
         <div class="pie-summary-box">
           <div class="pie-visual-col">
             <div class="pie-svg-wrap" id="pieChartContainer"></div>
@@ -1811,7 +1645,6 @@
         </div>
       </section>
 
-      <!-- MODUL 3: Riwayat Transaksi Periode Ini -->
       <section class="page-module" id="module-tx-history" data-module-id="tx-history" draggable="true">
         <div class="module-header">
           <div class="module-title-wrap">
@@ -1822,8 +1655,8 @@
             </div>
           </div>
           <div class="module-controls">
-            <button type="button" class="btn-outline btn-sm" data-mod-up="tx-history" title="Geser bagian ke atas">&uarr; Naik</button>
-            <button type="button" class="btn-outline btn-sm" data-mod-down="tx-history" title="Geser bagian ke bawah">&darr; Turun</button>
+            <button type="button" class="btn-outline btn-sm" data-mod-up="tx-history">&uarr; Naik</button>
+            <button type="button" class="btn-outline btn-sm" data-mod-down="tx-history">&darr; Turun</button>
           </div>
         </div>
 
@@ -1834,7 +1667,6 @@
           <input type="text" id="filterSearch" placeholder="Cari keterangan..." aria-label="Cari keterangan" />
         </div>
 
-        <!-- Tampilan Tabel untuk Layar Lebar -->
         <div class="table-wrap" id="desktopTableWrap">
           <table>
             <thead>
@@ -1850,7 +1682,6 @@
           </table>
         </div>
 
-        <!-- Tampilan Kartu Rapi untuk Layar HP (Anti-Terpotong) -->
         <div class="mobile-tx-list" id="mobileTxList"></div>
 
         <div class="see-more-bar" id="txSeeMoreWrap" style="display: none;">
@@ -1862,10 +1693,9 @@
 
   </main>
 
-  <!-- Footer Utilitas, Laporan, Salin Pagu, Restore & Auto-Backup -->
   <footer class="footer-shell">
     <div class="footer-utility-card">
-      <div class="footer-status-pill" id="autoBackupStatus" title="Setiap perubahan otomatis disimpan ke titik pemulihan browser">
+      <div class="footer-status-pill" id="autoBackupStatus">
         <span class="autobackup-dot"></span>
         <span id="autoBackupStatusText">Auto-backup aktif</span>
       </div>
@@ -1885,7 +1715,7 @@
     </div>
   </footer>
 
-  <!-- MODAL 0: Set Up Awal & Pengaturan Siklus Pembukuan (Cut-Off Gajian) -->
+  <!-- MODAL 0: Siklus Pembukuan -->
   <div class="modal-backdrop" id="cycleModal" role="dialog" aria-modal="true" aria-labelledby="cycleModalTitle">
     <div class="modal-box" style="max-width: 440px;">
       <div class="modal-header">
@@ -1907,9 +1737,7 @@
         <div class="cycle-preview-card">
           <div class="label">Pratinjau Siklus Pembukuan</div>
           <div class="value" id="cycleModalPreviewTitle">Tanggal 25 s/d Tanggal 24 bulan berikutnya</div>
-          <div class="hint" id="cycleModalPreviewExample">
-            Contoh: Buku periode <strong>2026-11</strong> akan mencatat transaksi mulai <strong>25 Nov 2026</strong> sampai <strong>24 Des 2026</strong>. Saat tanggal 1 Des 2026 tiba, buku 2026-11 tetap terbuka dan seluruh riwayat tetap aman.
-          </div>
+          <div class="hint" id="cycleModalPreviewExample"></div>
         </div>
 
         <div class="form-field" style="margin-top: 12px; margin-bottom: 0;">
@@ -1940,18 +1768,18 @@
 
         <div class="form-field">
           <label for="posNameInput">Nama Pos Anggaran</label>
-          <input type="text" id="posNameInput" required placeholder="Contoh: Jatah Istri / Dana Kesehatan" />
+          <input type="text" id="posNameInput" required />
         </div>
 
         <div class="form-field">
-          <label for="posCategoryInput">Kelompok Kategori (pilih atau ketik baru)</label>
-          <input type="text" id="posCategoryInput" list="categoryDatalist" required placeholder="Contoh: Keluarga & Pendidikan" />
+          <label for="posCategoryInput">Kelompok Kategori</label>
+          <input type="text" id="posCategoryInput" list="categoryDatalist" required />
           <datalist id="categoryDatalist"></datalist>
         </div>
 
         <div class="form-field">
           <label for="posBudgetInput">Nominal Pagu Periode (Rp)</label>
-          <input type="text" id="posBudgetInput" inputmode="numeric" required placeholder="0" style="font-weight: 800; font-size: 1rem;" />
+          <input type="text" id="posBudgetInput" inputmode="numeric" required style="font-weight: 800; font-size: 1rem;" />
           <div class="quick-adjust-row">
             <button type="button" class="btn-outline btn-sm" data-adj="-100000">-100 rb</button>
             <button type="button" class="btn-outline btn-sm" data-adj="-50000">-50 rb</button>
@@ -1987,20 +1815,17 @@
     </div>
   </div>
 
-  <!-- MODAL 2: Edit Pemasukan Bulanan -->
+  <!-- MODAL 2: Edit Pemasukan bulanan -->
   <div class="modal-backdrop" id="targetModal" role="dialog" aria-modal="true" aria-labelledby="targetModalTitle">
     <div class="modal-box" style="max-width: 400px;">
       <div class="modal-header">
-        <h3 id="targetModalTitle">Ubah Pemasukan Bulanan Periode</h3>
+        <h3 id="targetModalTitle">Ubah Pemasukan bulanan</h3>
         <button type="button" class="btn-outline btn-sm" id="btnCloseTargetModal">Tutup</button>
       </div>
       <form id="targetForm">
         <div class="form-field">
-          <label for="targetIncomeInput">Total Pemasukan Bulanan Siap Bagi (Rp)</label>
+          <label for="targetIncomeInput">Pemasukan bulanan Siap Bagi (Rp)</label>
           <input type="text" id="targetIncomeInput" inputmode="numeric" required style="font-weight:800; font-size:1rem;" />
-          <p style="font-size: 0.75rem; color: var(--muted); margin-top: 6px;">
-            Acuan pembanding terhadap total pagu seluruh pos anggaran Anda pada periode ini.
-          </p>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn-outline" id="btnCancelTargetModal">Batal</button>
@@ -2010,7 +1835,7 @@
     </div>
   </div>
 
-  <!-- MODAL 3: Konfirmasi Tindakan -->
+  <!-- MODAL 3: Konfirmasi -->
   <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
     <div class="modal-box" style="max-width: 420px;">
       <div class="modal-header">
@@ -2024,7 +1849,7 @@
     </div>
   </div>
 
-  <!-- MODAL 4: Auto-Backup & Restore Instan Tanpa Upload File -->
+  <!-- MODAL 4: Auto-Backup & Restore -->
   <div class="modal-backdrop" id="restoreModal" role="dialog" aria-modal="true" aria-labelledby="restoreModalTitle">
     <div class="modal-box" style="max-width: 480px;">
       <div class="modal-header">
@@ -2033,14 +1858,14 @@
       </div>
 
       <p style="font-size: 0.8rem; color: var(--muted); line-height: 1.5;">
-        Setiap perubahan data otomatis dicadangkan di browser (maks. 10 titik pemulihan terakhir). Ketuk <strong>Pulihkan Sekarang</strong> untuk mengembalikan kondisi data secara instan tanpa upload file.
+        Setiap perubahan data otomatis dicadangkan di browser (maks. 10 titik pemulihan terakhir).
       </p>
 
       <div class="snapshot-list" id="snapshotListContainer"></div>
 
       <div style="border-top: 1px solid var(--border); padding-top: 12px; margin-top: 8px;">
-        <div style="font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.04em;">
-          Opsi Cadangan File Eksternal (Pindah Perangkat)
+        <div style="font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; text-transform: uppercase;">
+          Cadangan File Eksternal
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
           <button type="button" class="btn-outline btn-sm" id="btnBackupJson">Ekspor File JSON</button>
@@ -2059,12 +1884,12 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'family_expense_tracker_v9';
-      const LEGACY_KEYS = ['family_expense_tracker_v8', 'family_expense_tracker_v7', 'family_expense_tracker_v6', 'family_expense_tracker_v5'];
+      const STORAGE_KEY = 'family_expense_tracker_v10';
+      const LEGACY_KEYS = ['family_expense_tracker_v9', 'family_expense_tracker_v8', 'family_expense_tracker_v7'];
       const AUTOBACKUP_KEY = 'family_expense_autobackups_v1';
       const LAYOUT_KEY = 'family_expense_layout_order_v1';
       const DEFAULT_MODULE_ORDER = ['expense-form', 'pos-summary', 'tx-history'];
-      const DEFAULT_CYCLE_START_DAY = 25; // Default siklus gajian tanggal 25 s/d 24 bulan berikutnya
+      const DEFAULT_CYCLE_START_DAY = 25;
 
       const MONTH_NAMES_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
@@ -2079,76 +1904,227 @@
         { key: 'bronze', label: 'Warm Bronze', hex: '#7c6244', soft: '#ede7df' }
       ];
 
-      // Data bawaan lengkap dari family_expense_backup_2026-11.json
       const SEED_MONTHS = {
         "2026-11": {
-          "targetIncome": 18000000,
-          "categories": [
-            { "id": "jatah_istri", "name": "Jatah Istri", "category": "Keluarga & Pendidikan", "budget": 2000000, "color": "terracotta" },
-            { "id": "les_anak", "name": "Les Anak", "category": "Keluarga & Pendidikan", "budget": 1803000, "color": "blue" },
-            { "id": "jatah_orang_tua", "name": "Jatah Orang Tua", "category": "Keluarga & Pendidikan", "budget": 1500000, "color": "teal" },
-            { "id": "kesenangan_pribadi", "name": "Uang Bebas", "category": "Jalan-Jalan & Kesenangan", "budget": 2080334, "color": "ochre" },
-            { "id": "jalan_jalan_keluarga", "name": "Jalan-Jalan Keluarga", "category": "Jalan-Jalan & Kesenangan", "budget": 1000000, "color": "bronze" },
-            { "id": "spp_anak", "name": "SPP Anak", "category": "Keluarga & Pendidikan", "budget": 1100000, "color": "plum" },
-            { "id": "belanja_bulanan", "name": "Belanja Bulanan", "category": "Rumah & Utilitas", "budget": 1200000, "color": "olive" },
-            { "id": "tabungan_sisa_dana", "name": "Tabungan Awal", "category": "Tabungan & Investasi", "budget": 1000000, "color": "teal" },
-            { "id": "listrik_air_internet", "name": "Listrik, Air & Internet", "category": "Rumah & Utilitas", "budget": 500000, "color": "slate" },
-            { "id": "cicilan_ipl", "name": "Cicilan IPL (Rp2,5 jt/thn)", "category": "Rumah & Utilitas", "budget": 250000, "color": "blue" },
-            { "id": "pos_1795539253678", "name": "Transportasi", "category": "Keluarga & Pendidikan", "budget": 900000, "color": "plum" },
-            { "id": "pos_1795539070046", "name": "Cicilan Iphone", "category": "Hutang", "budget": 1666666, "color": "terracotta" },
-            { "id": "pos_1795562452475", "name": "Hutang lainnya", "category": "Hutang", "budget": 3000000, "color": "terracotta" }
-          ],
-          "transactions": [
-            { "id": "tx_1795596324052", "date": "2026-11-25", "categoryId": "kesenangan_pribadi", "note": "Kas kantor", "amount": 50000 },
-            { "id": "tx_1795571171991", "date": "2026-11-25", "categoryId": "kesenangan_pribadi", "note": "Cash out", "amount": 500000 },
-            { "id": "tx_1795570546737", "date": "2026-11-25", "categoryId": "cicilan_ipl", "note": "IPL GF", "amount": 250000 },
-            { "id": "tx_1795570484184", "date": "2026-11-25", "categoryId": "listrik_air_internet", "note": "Tagihan air - GF", "amount": 86000 },
-            { "id": "tx_1795569716993", "date": "2026-11-25", "categoryId": "tabungan_sisa_dana", "note": "Reksa Dana: RDPU", "amount": 1000000 },
-            { "id": "tx_1795568542924", "date": "2026-11-25", "categoryId": "belanja_bulanan", "note": "Sea Bank shoppee", "amount": 1000000 },
-            { "id": "tx_1795562721148", "date": "2026-11-25", "categoryId": "les_anak", "note": "Math, English, kodland (patungan sm ibunya Abim)", "amount": 1803000 },
-            { "id": "tx_1795562591378", "date": "2026-11-25", "categoryId": "pos_1795539070046", "note": "2/6", "amount": 1666666 },
-            { "id": "tx_1795561944319", "date": "2026-11-25", "categoryId": "listrik_air_internet", "note": "Listrik AC", "amount": 78325 },
-            { "id": "tx_1795561596393", "date": "2026-11-25", "categoryId": "spp_anak", "note": "December 2026", "amount": 1100000 },
-            { "id": "tx_1795561507341", "date": "2026-11-25", "categoryId": "pos_1795539253678", "note": "Gopay Ayah Abim", "amount": 101200 },
-            { "id": "tx_1795561419461", "date": "2026-11-25", "categoryId": "jatah_orang_tua", "note": "Oma Ika", "amount": 500000 },
-            { "id": "tx_1795561400635", "date": "2026-11-25", "categoryId": "jatah_orang_tua", "note": "Ibu Tati", "amount": 500000 },
-            { "id": "tx_1795561104666", "date": "2026-11-25", "categoryId": "jatah_istri", "note": "Setor awal gajian", "amount": 500000 }
-          ]
-        },
-        "2026-12": {
-          "targetIncome": 18000000,
-          "categories": [
-            { "id": "jatah_istri", "name": "Jatah Istri", "category": "Keluarga & Pendidikan", "budget": 2000000, "color": "terracotta" },
-            { "id": "les_anak", "name": "Les Anak", "category": "Keluarga & Pendidikan", "budget": 2000000, "color": "blue" },
-            { "id": "jatah_orang_tua", "name": "Jatah Orang Tua", "category": "Keluarga & Pendidikan", "budget": 1500000, "color": "teal" },
-            { "id": "kesenangan_pribadi", "name": "Kebutuhan Pribadi", "category": "Jalan-Jalan & Kesenangan", "budget": 2000000, "color": "ochre" },
-            { "id": "jalan_jalan_keluarga", "name": "Jalan-Jalan Keluarga", "category": "Jalan-Jalan & Kesenangan", "budget": 1500000, "color": "bronze" },
-            { "id": "spp_anak", "name": "SPP Anak", "category": "Keluarga & Pendidikan", "budget": 1100000, "color": "plum" },
-            { "id": "belanja_bulanan", "name": "Belanja Bulanan", "category": "Rumah & Utilitas", "budget": 1500000, "color": "olive" },
-            { "id": "tabungan_sisa_dana", "name": "Tabungan / Sisa Dana", "category": "Tabungan & Investasi", "budget": 3000000, "color": "teal" },
-            { "id": "listrik_air_internet", "name": "Listrik, Air & Internet", "category": "Rumah & Utilitas", "budget": 500000, "color": "slate" },
-            { "id": "cicilan_ipl", "name": "Cicilan IPL (Rp2,5 jt/thn)", "category": "Rumah & Utilitas", "budget": 210000, "color": "blue" },
-            { "id": "pos_1795539070046", "name": "Cicilan Iphone", "category": "Hutang", "budget": 1690000, "color": "teal" },
-            { "id": "pos_1795539253678", "name": "Transportasi", "category": "Keluarga & Pendidikan", "budget": 1000000, "color": "teal" }
-          ],
-          "transactions": []
-        }
+  "targetIncome": 18000000,
+  "categories": [
+    {
+      "id": "jatah_istri",
+      "name": "Jatah Istri",
+      "category": "Keluarga & Pendidikan",
+      "budget": 2250000,
+      "color": "terracotta"
+    },
+    {
+      "id": "les_anak",
+      "name": "Les Anak",
+      "category": "Keluarga & Pendidikan",
+      "budget": 1803000,
+      "color": "blue"
+    },
+    {
+      "id": "jatah_orang_tua",
+      "name": "Jatah Orang Tua",
+      "category": "Keluarga & Pendidikan",
+      "budget": 1500000,
+      "color": "teal"
+    },
+    {
+      "id": "kesenangan_pribadi",
+      "name": "Uang Bebas",
+      "category": "Jalan-Jalan & Kesenangan",
+      "budget": 2080334,
+      "color": "ochre"
+    },
+    {
+      "id": "jalan_jalan_keluarga",
+      "name": "Jalan-Jalan Keluarga",
+      "category": "Jalan-Jalan & Kesenangan",
+      "budget": 1000000,
+      "color": "bronze"
+    },
+    {
+      "id": "spp_anak",
+      "name": "SPP Anak",
+      "category": "Keluarga & Pendidikan",
+      "budget": 1100000,
+      "color": "plum"
+    },
+    {
+      "id": "belanja_bulanan",
+      "name": "Belanja Bulanan",
+      "category": "Rumah & Utilitas",
+      "budget": 1200000,
+      "color": "olive"
+    },
+    {
+      "id": "tabungan_sisa_dana",
+      "name": "Tabungan Awal",
+      "category": "Tabungan & Investasi",
+      "budget": 1000000,
+      "color": "teal"
+    },
+    {
+      "id": "listrik_air_internet",
+      "name": "Listrik, Air & Internet",
+      "category": "Rumah & Utilitas",
+      "budget": 500000,
+      "color": "slate"
+    },
+    {
+      "id": "cicilan_ipl",
+      "name": "Cicilan IPL (Rp2,5 jt/thn)",
+      "category": "Rumah & Utilitas",
+      "budget": 250000,
+      "color": "blue"
+    },
+    {
+      "id": "pos_1795539253678",
+      "name": "Transportasi",
+      "category": "Transportasi",
+      "budget": 650000,
+      "color": "plum"
+    },
+    {
+      "id": "pos_1795539070046",
+      "name": "Cicilan Iphone",
+      "category": "Hutang",
+      "budget": 1666666,
+      "color": "terracotta"
+    },
+    {
+      "id": "pos_1795562452475",
+      "name": "Hutang lainnya",
+      "category": "Hutang",
+      "budget": 3000000,
+      "color": "terracotta"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx_202611_01",
+      "date": "2026-11-25",
+      "categoryId": "pos_1795562452475",
+      "note": "CC Mandiri",
+      "amount": 2625000
+    },
+    {
+      "id": "tx_202611_02",
+      "date": "2026-11-25",
+      "categoryId": "kesenangan_pribadi",
+      "note": "Kas kantor",
+      "amount": 50000
+    },
+    {
+      "id": "tx_202611_03",
+      "date": "2026-11-25",
+      "categoryId": "kesenangan_pribadi",
+      "note": "Cash out",
+      "amount": 500000
+    },
+    {
+      "id": "tx_202611_04",
+      "date": "2026-11-25",
+      "categoryId": "cicilan_ipl",
+      "note": "IPL GF",
+      "amount": 250000
+    },
+    {
+      "id": "tx_202611_05",
+      "date": "2026-11-25",
+      "categoryId": "listrik_air_internet",
+      "note": "Tagihan air - GF",
+      "amount": 86000
+    },
+    {
+      "id": "tx_202611_06",
+      "date": "2026-11-25",
+      "categoryId": "tabungan_sisa_dana",
+      "note": "Reksa Dana: RDPU",
+      "amount": 1000000
+    },
+    {
+      "id": "tx_202611_07",
+      "date": "2026-11-25",
+      "categoryId": "belanja_bulanan",
+      "note": "Sea Bank shoppee",
+      "amount": 1000000
+    },
+    {
+      "id": "tx_202611_08",
+      "date": "2026-11-25",
+      "categoryId": "les_anak",
+      "note": "Math, English, kodland (patungan sm ibunya Abim)",
+      "amount": 1803000
+    },
+    {
+      "id": "tx_202611_09",
+      "date": "2026-11-25",
+      "categoryId": "pos_1795539070046",
+      "note": "2/6",
+      "amount": 1666666
+    },
+    {
+      "id": "tx_202611_10",
+      "date": "2026-11-25",
+      "categoryId": "listrik_air_internet",
+      "note": "Listrik AC",
+      "amount": 78325
+    },
+    {
+      "id": "tx_202611_11",
+      "date": "2026-11-25",
+      "categoryId": "spp_anak",
+      "note": "December 2026",
+      "amount": 1100000
+    },
+    {
+      "id": "tx_202611_12",
+      "date": "2026-11-25",
+      "categoryId": "pos_1795539253678",
+      "note": "Gopay Ayah Abim",
+      "amount": 101200
+    },
+    {
+      "id": "tx_202611_13",
+      "date": "2026-11-25",
+      "categoryId": "jatah_orang_tua",
+      "note": "Oma Ika",
+      "amount": 500000
+    },
+    {
+      "id": "tx_202611_14",
+      "date": "2026-11-25",
+      "categoryId": "jatah_orang_tua",
+      "note": "Ibu Tati",
+      "amount": 500000
+    },
+    {
+      "id": "tx_202611_15",
+      "date": "2026-11-25",
+      "categoryId": "jatah_istri",
+      "note": "Setor awal gajian",
+      "amount": 500000
+    }
+  ]
+}
       };
 
-      const DEFAULT_CATEGORIES = SEED_MONTHS['2026-12'].categories.map((c) => ({ ...c }));
+      const DEFAULT_CATEGORIES = SEED_MONTHS['2026-11'].categories.map((c) => ({ ...c }));
 
       let activeCategoryTab = 'ALL';
       let modalSelectedColor = 'teal';
       let showAllPos = false;
       let showAllTx = false;
 
-      // =====================================================================
-      // UTILITAS SIKLUS TANGGAL PEMBUKUAN (CUT-OFF GAJIAN)
-      // =====================================================================
       function clampStartDay(day) {
         const n = parseInt(day, 10);
         if (isNaN(n) || n < 1) return DEFAULT_CYCLE_START_DAY;
-        return Math.min(28, n);
+        return Math.min(31, n);
+      }
+
+      function getDaysInMonth(year, month1to12) {
+        return new Date(year, month1to12, 0).getDate();
       }
 
       function toIsoDate(year, month1to12, day) {
@@ -2176,19 +2152,20 @@
       function getCycleRange(monthKey, startDayRaw) {
         const startDay = clampStartDay(startDayRaw);
         const [year, month] = String(monthKey).split('-').map(Number);
-        const startIso = toIsoDate(year, month, startDay);
-        let endIso;
-        let endDay;
+        const daysInStartMonth = getDaysInMonth(year, month);
+        const actualStartDay = Math.min(startDay, daysInStartMonth);
+        const startIso = toIsoDate(year, month, actualStartDay);
+        let endIso, endDay;
 
         if (startDay === 1) {
-          const lastDayOfMonth = new Date(year, month, 0).getDate();
-          endDay = lastDayOfMonth;
-          endIso = toIsoDate(year, month, lastDayOfMonth);
+          endDay = daysInStartMonth;
+          endIso = toIsoDate(year, month, endDay);
         } else {
           const nextDate = new Date(year, month, 1);
           const nextYear = nextDate.getFullYear();
           const nextMonth = nextDate.getMonth() + 1;
-          endDay = startDay - 1;
+          const daysInNextMonth = getDaysInMonth(nextYear, nextMonth);
+          endDay = Math.min(startDay - 1, daysInNextMonth);
           endIso = toIsoDate(nextYear, nextMonth, endDay);
         }
 
@@ -2198,11 +2175,12 @@
 
         return {
           startDay,
+          actualStartDay,
           endDay,
           startIso,
           endIso,
           totalDays,
-          labelShort: startDay === 1 ? 'Tgl 1 – Akhir Bln' : `Tgl ${startDay} – ${endDay}`,
+          labelShort: startDay === 1 ? 'Tgl 1 – Akhir Bln' : `Tgl ${actualStartDay} – ${endDay}`,
           labelRange: `${formatShortDateId(startIso)} – ${formatShortDateId(endIso)}`
         };
       }
@@ -2212,11 +2190,11 @@
         const parts = String(isoDateStr || '').split('-').map(Number);
         if (parts.length !== 3 || !parts[0]) return getCurrentCyclePeriodKey(startDay);
         const [y, m, d] = parts;
-
-        if (startDay === 1 || d >= startDay) {
+        const daysInMonth = getDaysInMonth(y, m);
+        const effectiveStartDay = Math.min(startDay, daysInMonth);
+        if (startDay === 1 || d >= effectiveStartDay) {
           return `${y}-${String(m).padStart(2, '0')}`;
         }
-
         const prev = new Date(y, m - 2, 1);
         return `${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, '0')}`;
       }
@@ -2228,39 +2206,26 @@
       function getDefaultDateForCycle(monthKey, startDayRaw) {
         const todayIso = getTodayIsoLocal();
         const range = getCycleRange(monthKey, startDayRaw);
-        if (todayIso >= range.startIso && todayIso <= range.endIso) {
-          return todayIso;
-        }
+        if (todayIso >= range.startIso && todayIso <= range.endIso) return todayIso;
         return range.startIso;
       }
 
-      // Hitung jumlah hari berjalan pada siklus untuk rata-rata daily & weekly
       function getElapsedDaysInCycle(cycleRange, transactions) {
         const todayIso = getTodayIsoLocal();
         const startDateObj = parseIsoDateLocal(cycleRange.startIso);
-        const endDateObj = parseIsoDateLocal(cycleRange.endIso);
-
-        if (todayIso > cycleRange.endIso) {
-          return cycleRange.totalDays;
-        }
+        if (todayIso > cycleRange.endIso) return cycleRange.totalDays;
         if (todayIso >= cycleRange.startIso && todayIso <= cycleRange.endIso) {
-          const todayObj = parseIsoDateLocal(todayIso);
-          return Math.max(1, Math.min(cycleRange.totalDays, Math.round((todayObj - startDateObj) / 86400000) + 1));
+          return Math.max(1, Math.min(cycleRange.totalDays, Math.round((parseIsoDateLocal(todayIso) - startDateObj) / 86400000) + 1));
         }
-        // Jika periode masa depan (belum dimulai) tapi sudah ada transaksi, gunakan tanggal transaksi terakhir
         if (Array.isArray(transactions) && transactions.length > 0) {
           const maxTxDate = transactions.reduce((maxD, t) => (t.date > maxD ? t.date : maxD), cycleRange.startIso);
           if (maxTxDate >= cycleRange.startIso && maxTxDate <= cycleRange.endIso) {
-            const maxObj = parseIsoDateLocal(maxTxDate);
-            return Math.max(1, Math.round((maxObj - startDateObj) / 86400000) + 1);
+            return Math.max(1, Math.round((parseIsoDateLocal(maxTxDate) - startDateObj) / 86400000) + 1);
           }
         }
         return cycleRange.totalDays;
       }
 
-      // =====================================================================
-      // FORMAT RUPIAH & PENYIMPANAN
-      // =====================================================================
       function formatRp(num) {
         const val = Number(num) || 0;
         const sign = val < 0 ? '-Rp' : 'Rp';
@@ -2311,20 +2276,41 @@
       function normalizeStore(rawObj) {
         const base = cloneSeedStore();
         if (!rawObj || typeof rawObj !== 'object') return base;
-
         const cycleDay = clampStartDay(rawObj.cycleStartDay || DEFAULT_CYCLE_START_DAY);
-        const months = rawObj.months && typeof rawObj.months === 'object' ? rawObj.months : {};
-
-        Object.keys(SEED_MONTHS).forEach((mKey) => {
-          if (!months[mKey]) {
-            months[mKey] = JSON.parse(JSON.stringify(SEED_MONTHS[mKey]));
+        const rawMonths = rawObj.months && typeof rawObj.months === 'object' ? rawObj.months : {};
+        const months = {};
+        Object.keys(rawMonths).forEach((mKey) => {
+          const m = rawMonths[mKey];
+          if (m && typeof m === 'object') {
+            const cats = Array.isArray(m.categories) && m.categories.length > 0
+              ? m.categories.map((c, idx) => ({
+                  id: c.id || `pos_${mKey}_${idx}`,
+                  name: String(c.name || 'Pos Anggaran'),
+                  category: String(c.category || 'Lainnya'),
+                  budget: Number(c.budget) || 0,
+                  color: c.color || 'teal'
+                }))
+              : DEFAULT_CATEGORIES.map((c) => ({ ...c }));
+            const txs = Array.isArray(m.transactions)
+              ? m.transactions.map((t, idx) => ({
+                  id: t.id || `tx_${mKey}_${idx}`,
+                  date: String(t.date || getDefaultDateForCycle(mKey, cycleDay)),
+                  categoryId: t.categoryId || (cats[0] ? cats[0].id : ''),
+                  note: String(t.note || ''),
+                  amount: Number(t.amount) || 0
+                }))
+              : [];
+            months[mKey] = {
+              targetIncome: typeof m.targetIncome === 'number' ? m.targetIncome : (Number(m.targetIncome) || 18000000),
+              categories: cats,
+              transactions: txs
+            };
           }
         });
-
-        return {
-          cycleStartDay: cycleDay,
-          months
-        };
+        Object.keys(SEED_MONTHS).forEach((mKey) => {
+          if (!months[mKey]) months[mKey] = JSON.parse(JSON.stringify(SEED_MONTHS[mKey]));
+        });
+        return { cycleStartDay: cycleDay, months };
       }
 
       function loadStore() {
@@ -2336,17 +2322,13 @@
               return normalizeStore(parsed);
             }
           }
-
-          // Migrasi otomatis dari versi localStorage sebelumnya
           for (const legacyKey of LEGACY_KEYS) {
             const legacyRaw = localStorage.getItem(legacyKey);
             if (legacyRaw) {
               const legacyParsed = JSON.parse(legacyRaw);
               if (legacyParsed && typeof legacyParsed.months === 'object' && Object.keys(legacyParsed.months).length > 0) {
                 const merged = cloneSeedStore();
-                if (legacyParsed.cycleStartDay) {
-                  merged.cycleStartDay = clampStartDay(legacyParsed.cycleStartDay);
-                }
+                if (legacyParsed.cycleStartDay) merged.cycleStartDay = clampStartDay(legacyParsed.cycleStartDay);
                 Object.keys(legacyParsed.months).forEach((mKey) => {
                   const legMonth = legacyParsed.months[mKey];
                   if (legMonth && Array.isArray(legMonth.transactions) && legMonth.transactions.length > 0) {
@@ -2360,7 +2342,6 @@
               }
             }
           }
-
           const seeded = cloneSeedStore();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
           return seeded;
@@ -2373,9 +2354,7 @@
         try {
           store.cycleStartDay = clampStartDay(store.cycleStartDay);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-          if (!skipAutoBackup) {
-            recordAutoBackup(store, backupLabel);
-          }
+          if (!skipAutoBackup) recordAutoBackup(store, backupLabel);
         } catch (e) {
           showToast('Gagal menyimpan ke browser. Gunakan Ekspor File JSON.', 'error');
         }
@@ -2393,14 +2372,9 @@
 
       function formatTimestampId(isoStr) {
         try {
-          const d = new Date(isoStr);
-          return d.toLocaleString('id-ID', {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit'
+          return new Date(isoStr).toLocaleString('id-ID', {
+            day: '2-digit', month: 'short', year: 'numeric',
+            hour: '2-digit', minute: '2-digit', second: '2-digit'
           });
         } catch (e) {
           return isoStr;
@@ -2431,7 +2405,6 @@
           monthKeys.forEach((k) => {
             totalTx += Array.isArray(store.months[k].transactions) ? store.months[k].transactions.length : 0;
           });
-
           const snap = {
             id: `snap_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
             timestamp: new Date().toISOString(),
@@ -2440,7 +2413,6 @@
             txCount: totalTx,
             data: JSON.parse(JSON.stringify(store))
           };
-
           list.unshift(snap);
           const trimmed = list.slice(0, 10);
           localStorage.setItem(AUTOBACKUP_KEY, JSON.stringify(trimmed));
@@ -2452,9 +2424,8 @@
         try {
           const raw = localStorage.getItem(LAYOUT_KEY);
           const parsed = raw ? JSON.parse(raw) : null;
-          if (Array.isArray(parsed) && parsed.length === DEFAULT_MODULE_ORDER.length) {
-            const valid = DEFAULT_MODULE_ORDER.every((id) => parsed.includes(id));
-            if (valid) return parsed;
+          if (Array.isArray(parsed) && parsed.length === DEFAULT_MODULE_ORDER.length && DEFAULT_MODULE_ORDER.every((id) => parsed.includes(id))) {
+            return parsed;
           }
         } catch (e) {}
         return [...DEFAULT_MODULE_ORDER];
@@ -2473,9 +2444,7 @@
       function saveAndApplyModuleOrder(orderArr, notify = true) {
         localStorage.setItem(LAYOUT_KEY, JSON.stringify(orderArr));
         applyModuleOrder(orderArr);
-        if (notify) {
-          showToast('Urutan tata letak bagian berhasil diperbarui.');
-        }
+        if (notify) showToast('Urutan tata letak bagian berhasil diperbarui.');
       }
 
       function moveModuleSection(modId, delta) {
@@ -2512,7 +2481,6 @@
         const container = document.getElementById('modulesContainer');
         if (!container) return;
         let draggedId = null;
-
         container.querySelectorAll('.page-module').forEach((modEl) => {
           modEl.addEventListener('dragstart', (e) => {
             if (e.target && ['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(e.target.tagName)) {
@@ -2521,28 +2489,18 @@
             }
             draggedId = modEl.getAttribute('data-module-id');
             modEl.classList.add('dragging');
-            if (e.dataTransfer) {
-              e.dataTransfer.effectAllowed = 'move';
-              e.dataTransfer.setData('text/plain', draggedId);
-            }
           });
-
           modEl.addEventListener('dragend', () => {
             modEl.classList.remove('dragging');
             container.querySelectorAll('.page-module').forEach((el) => el.classList.remove('drag-over'));
             draggedId = null;
           });
-
           modEl.addEventListener('dragover', (e) => {
             e.preventDefault();
             if (!draggedId || draggedId === modEl.getAttribute('data-module-id')) return;
             modEl.classList.add('drag-over');
           });
-
-          modEl.addEventListener('dragleave', () => {
-            modEl.classList.remove('drag-over');
-          });
-
+          modEl.addEventListener('dragleave', () => modEl.classList.remove('drag-over'));
           modEl.addEventListener('drop', (e) => {
             e.preventDefault();
             modEl.classList.remove('drag-over');
@@ -2577,15 +2535,9 @@
           }
           saveStore(store, true);
         } else {
-          if (typeof store.months[monthKey].targetIncome !== 'number') {
-            store.months[monthKey].targetIncome = 18000000;
-          }
-          if (!Array.isArray(store.months[monthKey].categories)) {
-            store.months[monthKey].categories = DEFAULT_CATEGORIES.map((c) => ({ ...c }));
-          }
-          if (!Array.isArray(store.months[monthKey].transactions)) {
-            store.months[monthKey].transactions = [];
-          }
+          if (typeof store.months[monthKey].targetIncome !== 'number') store.months[monthKey].targetIncome = 18000000;
+          if (!Array.isArray(store.months[monthKey].categories) || store.months[monthKey].categories.length === 0) store.months[monthKey].categories = DEFAULT_CATEGORIES.map((c) => ({ ...c }));
+          if (!Array.isArray(store.months[monthKey].transactions)) store.months[monthKey].transactions = [];
         }
         return store.months[monthKey];
       }
@@ -2593,7 +2545,6 @@
       function reorganizeTransactionsByCycle(store, startDay) {
         const allTx = [];
         const seenIds = new Set();
-
         Object.keys(store.months).forEach((mKey) => {
           const list = Array.isArray(store.months[mKey].transactions) ? store.months[mKey].transactions : [];
           list.forEach((tx) => {
@@ -2609,9 +2560,7 @@
         allTx.forEach((tx) => {
           const targetPeriod = getPeriodKeyForDate(tx.date, startDay);
           const targetMonth = ensureMonth(store, targetPeriod);
-
-          const hasCat = targetMonth.categories.some((c) => c.id === tx.categoryId);
-          if (!hasCat && targetMonth.categories.length > 0) {
+          if (!targetMonth.categories.some((c) => c.id === tx.categoryId) && targetMonth.categories.length > 0) {
             tx.categoryId = targetMonth.categories[0].id;
           }
           targetMonth.transactions.push(tx);
@@ -2621,7 +2570,6 @@
         Object.keys(store.months).forEach((mKey) => {
           store.months[mKey].transactions.sort((a, b) => String(b.date).localeCompare(String(a.date)));
         });
-
         return movedCount;
       }
 
@@ -2633,7 +2581,6 @@
         const cancelBtn = document.getElementById('btnConfirmCancel');
         okBtn.textContent = okText;
         okBtn.className = danger ? 'btn-danger' : 'btn-primary';
-
         modal.classList.add('open');
 
         const cleanup = () => {
@@ -2641,7 +2588,6 @@
           okBtn.onclick = null;
           cancelBtn.onclick = null;
         };
-
         cancelBtn.onclick = cleanup;
         okBtn.onclick = () => {
           cleanup();
@@ -2649,21 +2595,17 @@
         };
       }
 
-      // =====================================================================
-      // MODAL SIKLUS PEMBUKUAN (SET UP AWAL)
-      // =====================================================================
       function updateCycleModalPreview(dayVal) {
         const monthKey = document.getElementById('monthPicker').value || '2026-11';
         const range = getCycleRange(monthKey, dayVal);
         const titleEl = document.getElementById('cycleModalPreviewTitle');
         const exEl = document.getElementById('cycleModalPreviewExample');
-
         if (range.startDay === 1) {
-          titleEl.textContent = 'Tanggal 1 s/d Akhir Bulan Kalender';
-          exEl.innerHTML = `Contoh: Buku periode <strong>${escapeHtml(monthKey)}</strong> mencakup transaksi <strong>${escapeHtml(range.labelRange)}</strong> (standar kalender bulanan).`;
+          titleEl.textContent = 'Tanggal 1 s/d Akhir Bulan Kalender (28/29/30/31)';
+          exEl.innerHTML = `Contoh: Buku periode <strong>${escapeHtml(monthKey)}</strong> (${range.totalDays} hari) mencakup transaksi <strong>${escapeHtml(range.labelRange)}</strong>.`;
         } else {
-          titleEl.textContent = `Tanggal ${range.startDay} s/d Tanggal ${range.endDay} bulan berikutnya`;
-          exEl.innerHTML = `Contoh: Buku periode <strong>${escapeHtml(monthKey)}</strong> mencakup transaksi <strong>${escapeHtml(range.labelRange)}</strong>. Saat tanggal 1 bulan berikutnya tiba, buku <strong>${escapeHtml(monthKey)}</strong> tetap aktif dan seluruh catatan serta pagu tidak akan hilang.`;
+          titleEl.textContent = `Tanggal ${range.startDay} s/d Tanggal ${range.endDay} bulan berikutnya (${range.totalDays} hari)`;
+          exEl.innerHTML = `Contoh: Buku periode <strong>${escapeHtml(monthKey)}</strong> mencakup transaksi <strong>${escapeHtml(range.labelRange)}</strong>.`;
         }
       }
 
@@ -2671,12 +2613,16 @@
         const store = loadStore();
         const selectEl = document.getElementById('cycleStartDaySelect');
         if (selectEl.options.length === 0) {
-          for (let d = 1; d <= 28; d++) {
+          for (let d = 1; d <= 31; d++) {
             const opt = document.createElement('option');
             opt.value = String(d);
-            opt.textContent = d === 1
-              ? 'Tanggal 1 (s/d akhir bulan kalender)'
-              : `Tanggal ${d} (s/d tanggal ${d - 1} bulan berikutnya)`;
+            if (d === 1) {
+              opt.textContent = 'Tanggal 1 (s/d akhir bulan kalender: 28/29/30/31)';
+            } else if (d >= 29) {
+              opt.textContent = `Tanggal ${d} (menyesuaikan umur bulan s/d akhir bulan berikutnya)`;
+            } else {
+              opt.textContent = `Tanggal ${d} (s/d tanggal ${d - 1} bulan berikutnya)`;
+            }
             selectEl.appendChild(opt);
           }
         }
@@ -2700,7 +2646,6 @@
             </button>
           `;
         }).join('');
-
         grid.querySelectorAll('.swatch-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             modalSelectedColor = btn.getAttribute('data-color');
@@ -2713,8 +2658,7 @@
         const monthKey = document.getElementById('monthPicker').value;
         const store = loadStore();
         const mData = ensureMonth(store, monthKey);
-
-        const cats = new Set(['Keluarga & Pendidikan', 'Jalan-Jalan & Kesenangan', 'Rumah & Utilitas', 'Tabungan & Investasi', 'Hutang']);
+        const cats = new Set(['Keluarga & Pendidikan', 'Jalan-Jalan & Kesenangan', 'Rumah & Utilitas', 'Tabungan & Investasi', 'Hutang', 'Transportasi']);
         mData.categories.forEach((c) => cats.add(c.category));
         document.getElementById('categoryDatalist').innerHTML = Array.from(cats)
           .map((c) => `<option value="${escapeHtml(c)}"></option>`)
@@ -2806,9 +2750,6 @@
         });
       }
 
-      // =====================================================================
-      // DIAGRAM PIE SVG PRESISI & LEGENDA RAPI
-      // =====================================================================
       function getPieChartSlices(mData, spentByPos) {
         const spentItems = mData.categories
           .map((cat) => {
@@ -2824,10 +2765,7 @@
           return {
             mode: 'spent',
             total: totalVal,
-            slices: spentItems.map((item) => ({
-              ...item,
-              pct: (item.value / totalVal) * 100
-            }))
+            slices: spentItems.map((item) => ({ ...item, pct: (item.value / totalVal) * 100 }))
           };
         }
 
@@ -2844,10 +2782,7 @@
         return {
           mode: 'budget',
           total: totalPagu,
-          slices: budgetItems.map((item) => ({
-            ...item,
-            pct: totalPagu > 0 ? (item.value / totalPagu) * 100 : 0
-          }))
+          slices: budgetItems.map((item) => ({ ...item, pct: totalPagu > 0 ? (item.value / totalPagu) * 100 : 0 }))
         };
       }
 
@@ -2856,53 +2791,26 @@
         const cy = size / 2;
         const r = 112;
         const innerR = 64;
-
         if (!pieData.slices || pieData.slices.length === 0 || pieData.total <= 0) {
-          return `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="Diagram Pie Kosong">
-            <circle cx="${cx}" cy="${cy}" r="${r}" fill="#dfdcd3" />
-            <circle cx="${cx}" cy="${cy}" r="${innerR}" fill="#f8f7f4" />
-          </svg>`;
+          return `<svg viewBox="0 0 ${size} ${size}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#dfdcd3" /><circle cx="${cx}" cy="${cy}" r="${innerR}" fill="#f8f7f4" /></svg>`;
         }
-
         if (pieData.slices.length === 1) {
-          const s = pieData.slices[0];
-          return `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="Diagram Pie Anggaran">
-            <circle cx="${cx}" cy="${cy}" r="${r}" fill="${s.color}" />
-            <circle cx="${cx}" cy="${cy}" r="${innerR}" fill="#f8f7f4" />
-          </svg>`;
+          return `<svg viewBox="0 0 ${size} ${size}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${pieData.slices[0].color}" /><circle cx="${cx}" cy="${cy}" r="${innerR}" fill="#f8f7f4" /></svg>`;
         }
-
         let startAngle = -Math.PI / 2;
-        const paths = pieData.slices
-          .map((slice) => {
-            const angle = (slice.pct / 100) * Math.PI * 2;
-            const endAngle = startAngle + angle;
-            const largeArc = angle > Math.PI ? 1 : 0;
-
-            const x1 = cx + r * Math.cos(startAngle);
-            const y1 = cy + r * Math.sin(startAngle);
-            const x2 = cx + r * Math.cos(endAngle);
-            const y2 = cy + r * Math.sin(endAngle);
-
-            const ix1 = cx + innerR * Math.cos(endAngle);
-            const iy1 = cy + innerR * Math.sin(endAngle);
-            const ix2 = cx + innerR * Math.cos(startAngle);
-            const iy2 = cy + innerR * Math.sin(startAngle);
-
-            const d = [
-              `M ${x1.toFixed(2)} ${y1.toFixed(2)}`,
-              `A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`,
-              `L ${ix1.toFixed(2)} ${iy1.toFixed(2)}`,
-              `A ${innerR} ${innerR} 0 ${largeArc} 0 ${ix2.toFixed(2)} ${iy2.toFixed(2)}`,
-              'Z'
-            ].join(' ');
-
-            startAngle = endAngle;
-            return `<path d="${d}" fill="${slice.color}" stroke="#f8f7f4" stroke-width="2"><title>${escapeHtml(slice.name)}: ${formatRp(slice.value)} (${slice.pct.toFixed(1)}%)</title></path>`;
-          })
-          .join('');
-
-        return `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="Diagram Pie Anggaran">${paths}</svg>`;
+        const paths = pieData.slices.map((slice) => {
+          const angle = (slice.pct / 100) * Math.PI * 2;
+          const endAngle = startAngle + angle;
+          const largeArc = angle > Math.PI ? 1 : 0;
+          const x1 = cx + r * Math.cos(startAngle), y1 = cy + r * Math.sin(startAngle);
+          const x2 = cx + r * Math.cos(endAngle), y2 = cy + r * Math.sin(endAngle);
+          const ix1 = cx + innerR * Math.cos(endAngle), iy1 = cy + innerR * Math.sin(endAngle);
+          const ix2 = cx + innerR * Math.cos(startAngle), iy2 = cy + innerR * Math.sin(startAngle);
+          const d = `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L ${ix1.toFixed(2)} ${iy1.toFixed(2)} A ${innerR} ${innerR} 0 ${largeArc} 0 ${ix2.toFixed(2)} ${iy2.toFixed(2)} Z`;
+          startAngle = endAngle;
+          return `<path d="${d}" fill="${slice.color}" stroke="#f8f7f4" stroke-width="2"><title>${escapeHtml(slice.name)}: ${formatRp(slice.value)} (${slice.pct.toFixed(1)}%)</title></path>`;
+        }).join('');
+        return `<svg viewBox="0 0 ${size} ${size}">${paths}</svg>`;
       }
 
       function renderPieSection(mData, spentByPos) {
@@ -2911,16 +2819,14 @@
         const headingEl = document.getElementById('pieChartHeading');
         const legendGrid = document.getElementById('pieLegendGrid');
 
-        const centerTitle = pieData.mode === 'spent' ? 'Total Terpakai' : 'Alokasi Pagu';
-        headingEl.textContent =
-          pieData.mode === 'spent'
-            ? `Proporsi Pos Terpakai (${pieData.slices.length} Pos)`
-            : 'Proporsi Alokasi Pagu Awal (Belum Ada Pengeluaran)';
+        headingEl.textContent = pieData.mode === 'spent'
+          ? `Proporsi Pos Terpakai (${pieData.slices.length} Pos)`
+          : 'Proporsi Alokasi Pagu Awal (Belum Ada Pengeluaran)';
 
         container.innerHTML = `
           ${buildPieSvgMarkup(pieData, 260)}
           <div class="pie-center-label">
-            <span>${centerTitle}</span>
+            <span>${pieData.mode === 'spent' ? 'Total Terpakai' : 'Alokasi Pagu'}</span>
             <strong class="tabular">${formatRp(pieData.total)}</strong>
           </div>
         `;
@@ -2930,22 +2836,18 @@
           return;
         }
 
-        legendGrid.innerHTML = pieData.slices
-          .map(
-            (s) => `
-            <div class="pie-legend-item">
-              <div class="pie-legend-left">
-                <span class="pie-dot" style="background:${s.color};"></span>
-                <span class="pie-name" title="${escapeHtml(s.name)}">${escapeHtml(s.name)}</span>
-              </div>
-              <div class="pie-val-group tabular">
-                <span class="pie-pct-tag">${s.pct.toFixed(1)}%</span>
-                <span class="pie-rp-val">${formatRp(s.value)}</span>
-              </div>
+        legendGrid.innerHTML = pieData.slices.map((s) => `
+          <div class="pie-legend-item">
+            <div class="pie-legend-left">
+              <span class="pie-dot" style="background:${s.color};"></span>
+              <span class="pie-name" title="${escapeHtml(s.name)}">${escapeHtml(s.name)}</span>
             </div>
-          `
-          )
-          .join('');
+            <div class="pie-val-group tabular">
+              <span class="pie-pct-tag">${s.pct.toFixed(1)}%</span>
+              <span class="pie-rp-val">${formatRp(s.value)}</span>
+            </div>
+          </div>
+        `).join('');
       }
 
       function downloadPieChartPng() {
@@ -2961,70 +2863,40 @@
 
         const canvas = document.createElement('canvas');
         const rowHeight = 28;
-        const height = Math.max(360, 140 + pieData.slices.length * rowHeight);
         canvas.width = 780;
-        canvas.height = height;
+        canvas.height = Math.max(360, 140 + pieData.slices.length * rowHeight);
         const ctx = canvas.getContext('2d');
 
         ctx.fillStyle = '#f4f3ef';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-
         ctx.fillStyle = '#26383a';
         ctx.fillRect(0, 0, canvas.width, 66);
-
         ctx.fillStyle = '#f8f7f4';
         ctx.font = 'bold 17px sans-serif';
         ctx.fillText(`FAMILY EXPENSE TRACKER — BUKU ${monthKey} (${cycleRange.labelRange})`, 24, 29);
         ctx.font = '13px sans-serif';
         ctx.fillStyle = '#cbd5d3';
-        ctx.fillText(
-          pieData.mode === 'spent'
-            ? `Proporsi Pengeluaran Terpakai • Total: ${formatRp(pieData.total)}`
-            : `Proporsi Alokasi Pagu Periode • Total: ${formatRp(pieData.total)}`,
-          24,
-          50
-        );
+        ctx.fillText(`Total: ${formatRp(pieData.total)}`, 24, 50);
 
-        const cx = 145;
-        const cy = 205;
-        const r = 100;
-        const innerR = 54;
-
-        if (pieData.slices.length === 0 || pieData.total <= 0) {
+        const cx = 145, cy = 205, r = 100, innerR = 54;
+        let startAngle = -Math.PI / 2;
+        pieData.slices.forEach((s) => {
+          const angle = (s.pct / 100) * Math.PI * 2;
           ctx.beginPath();
-          ctx.arc(cx, cy, r, 0, Math.PI * 2);
-          ctx.fillStyle = '#d5d2c8';
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, r, startAngle, startAngle + angle);
+          ctx.closePath();
+          ctx.fillStyle = s.color;
           ctx.fill();
-        } else {
-          let startAngle = -Math.PI / 2;
-          pieData.slices.forEach((s) => {
-            const angle = (s.pct / 100) * Math.PI * 2;
-            ctx.beginPath();
-            ctx.moveTo(cx, cy);
-            ctx.arc(cx, cy, r, startAngle, startAngle + angle);
-            ctx.closePath();
-            ctx.fillStyle = s.color;
-            ctx.fill();
-            ctx.strokeStyle = '#f4f3ef';
-            ctx.lineWidth = 2;
-            ctx.stroke();
-            startAngle += angle;
-          });
-        }
-
+          ctx.strokeStyle = '#f4f3ef';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          startAngle += angle;
+        });
         ctx.beginPath();
         ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
         ctx.fillStyle = '#f4f3ef';
         ctx.fill();
-
-        ctx.fillStyle = '#5c6664';
-        ctx.font = 'bold 11px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(pieData.mode === 'spent' ? 'TERPAKAI' : 'TOTAL PAGU', cx, cy - 4);
-        ctx.fillStyle = '#222928';
-        ctx.font = 'bold 13px sans-serif';
-        ctx.fillText(formatRp(pieData.total), cx, cy + 14);
-        ctx.textAlign = 'left';
 
         let ly = 104;
         pieData.slices.forEach((s) => {
@@ -3055,40 +2927,43 @@
       function openRestoreModal() {
         const listContainer = document.getElementById('snapshotListContainer');
         const backups = loadAutoBackups();
-
         if (backups.length === 0) {
-          listContainer.innerHTML = `<div class="empty-box">Belum ada titik auto-backup tersimpan. Lakukan perubahan atau simpan transaksi untuk membuat cadangan otomatis.</div>`;
+          listContainer.innerHTML = `<div class="empty-box">Belum ada titik auto-backup tersimpan.</div>`;
         } else {
-          listContainer.innerHTML = backups
-            .map((snap, idx) => {
-              const badge = idx === 0 ? `<span class="pill pill-teal" style="margin-left:6px;">Terbaru</span>` : '';
-              return `
-                <div class="snapshot-card ${idx === 0 ? 'latest' : ''}">
-                  <div class="snapshot-meta">
-                    <div class="snapshot-time">${escapeHtml(formatTimestampId(snap.timestamp))}${badge}</div>
-                    <div class="snapshot-desc">${escapeHtml(snap.reason)} &bull; ${snap.monthCount} periode, ${snap.txCount} transaksi</div>
-                  </div>
-                  <button type="button" class="btn-primary btn-sm" data-restore-snap="${escapeHtml(snap.id)}">Pulihkan Sekarang</button>
+          listContainer.innerHTML = backups.map((snap, idx) => {
+            const badge = idx === 0 ? `<span class="pill pill-teal" style="margin-left:6px;">Terbaru</span>` : '';
+            return `
+              <div class="snapshot-card ${idx === 0 ? 'latest' : ''}">
+                <div class="snapshot-meta">
+                  <div class="snapshot-time">${escapeHtml(formatTimestampId(snap.timestamp))}${badge}</div>
+                  <div class="snapshot-desc">${escapeHtml(snap.reason)} &bull; ${snap.monthCount} periode, ${snap.txCount} transaksi</div>
                 </div>
-              `;
-            })
-            .join('');
+                <button type="button" class="btn-primary btn-sm" data-restore-snap="${escapeHtml(snap.id)}">Pulihkan Sekarang</button>
+              </div>
+            `;
+          }).join('');
 
           listContainer.querySelectorAll('[data-restore-snap]').forEach((btn) => {
             btn.addEventListener('click', () => {
               const snapId = btn.getAttribute('data-restore-snap');
               const targetSnap = loadAutoBackups().find((s) => s.id === snapId);
               if (!targetSnap || !targetSnap.data) return;
-
               document.getElementById('restoreModal').classList.remove('open');
               openConfirm({
                 title: 'Pulihkan Titik Auto-Backup Ini?',
-                desc: `Kembalikan seluruh data ke kondisi pada ${formatTimestampId(targetSnap.timestamp)} (${targetSnap.reason})?`,
+                desc: `Kembalikan seluruh data ke kondisi pada ${formatTimestampId(targetSnap.timestamp)}?`,
                 okText: 'Pulihkan Sekarang',
                 onConfirm: () => {
-                  const normalized = normalizeStore(targetSnap.data);
-                  saveStore(normalized, false, `Pulihkan backup (${formatTimestampId(targetSnap.timestamp)})`);
+                  const restored = normalizeStore(targetSnap.data);
+                  saveStore(restored, false, `Pulihkan backup (${formatTimestampId(targetSnap.timestamp)})`);
+                  const keys = Object.keys(restored.months || {}).sort();
+                  if (keys.length > 0 && !restored.months[monthPicker.value]) {
+                    monthPicker.value = keys[keys.length - 1];
+                  }
+                  document.getElementById('txDate').value = getDefaultDateForCycle(monthPicker.value, restored.cycleStartDay);
                   activeCategoryTab = 'ALL';
+                  showAllPos = false;
+                  showAllTx = false;
                   render();
                   showToast('Data berhasil dipulihkan secara instan!');
                 }
@@ -3096,7 +2971,6 @@
             });
           });
         }
-
         document.getElementById('restoreModal').classList.add('open');
       }
 
@@ -3104,31 +2978,24 @@
         const store = loadStore();
         const cycleStartDay = clampStartDay(store.cycleStartDay);
         const monthPicker = document.getElementById('monthPicker');
-        const monthKey = monthPicker.value || getCurrentCyclePeriodKey(cycleStartDay);
+        const monthKey = monthPicker.value || '2026-11';
         monthPicker.value = monthKey;
 
         const cycleRange = getCycleRange(monthKey, cycleStartDay);
         const mData = ensureMonth(store, monthKey);
 
-        // Update indikator siklus pembukuan di Header, Banner & Form
         document.getElementById('btnCycleLabel').textContent = `Siklus: ${cycleRange.labelShort}`;
         document.getElementById('headerCycleRangeText').textContent = `Periode: ${cycleRange.labelRange}`;
-        document.getElementById('bannerCycleBadge').textContent =
-          cycleStartDay === 1
-            ? 'Tgl 1 s/d Akhir Bulan Kalender'
-            : `Tgl ${cycleRange.startDay} s/d Tgl ${cycleRange.endDay} Bln Berikutnya`;
-
+        document.getElementById('bannerCycleBadge').textContent = cycleStartDay === 1
+          ? 'Tgl 1 s/d Akhir Bulan Kalender'
+          : `Tgl ${cycleRange.startDay} s/d Tgl ${cycleRange.endDay} Bln Berikutnya`;
         document.getElementById('bannerCycleDesc').innerHTML =
-          cycleStartDay === 1
-            ? `Buku periode <strong>${escapeHtml(monthKey)}</strong> mencakup transaksi <strong>${escapeHtml(cycleRange.labelRange)}</strong>.`
-            : `Buku periode <strong>${escapeHtml(monthKey)}</strong> mencakup transaksi <strong>${escapeHtml(cycleRange.labelRange)}</strong>. Saat masuk tanggal 1 bulan berikutnya, catatan dan pagu tidak akan hilang.`;
-
+          `Buku periode <strong>${escapeHtml(monthKey)}</strong> mencakup transaksi <strong>${escapeHtml(cycleRange.labelRange)}</strong>.`;
         document.getElementById('formCycleRangeHint').innerHTML =
           `Rentang siklus buku aktif (${escapeHtml(monthKey)}): <strong>${escapeHtml(cycleRange.labelRange)}</strong>`;
 
         const spentByPos = {};
         let totalSpent = 0;
-
         mData.transactions.forEach((tx) => {
           const amt = Number(tx.amount) || 0;
           spentByPos[tx.categoryId] = (spentByPos[tx.categoryId] || 0) + amt;
@@ -3142,7 +3009,6 @@
         const spentPct = totalPagu > 0 ? Math.round((totalSpent / totalPagu) * 100) : 0;
         const remPct = totalPagu > 0 ? Math.max(0, 100 - spentPct) : 0;
 
-        // KPI 1: Pemasukan bulanan
         document.getElementById('kpiTargetIncome').textContent = formatRp(targetIncome);
         const unallocEl = document.getElementById('kpiUnallocatedNote');
         if (unallocated === 0) {
@@ -3156,16 +3022,12 @@
           unallocEl.style.color = 'var(--danger)';
         }
 
-        // KPI 2: Total Pagu Pos
         document.getElementById('kpiTotalPagu').textContent = formatRp(totalPagu);
         document.getElementById('kpiPosCountBadge').textContent = `${mData.categories.length} Pos`;
-
-        // KPI 3: Total Terpakai
         document.getElementById('kpiTotalSpent').textContent = formatRp(totalSpent);
         document.getElementById('kpiSpentPctBadge').textContent = `${spentPct}%`;
         document.getElementById('kpiTxCountNote').textContent = `${mData.transactions.length} transaksi tercatat`;
 
-        // KPI 4: Sisa Pagu
         const remCard = document.getElementById('kpiRemCard');
         const remVal = document.getElementById('kpiTotalRemaining');
         const remBadge = document.getElementById('kpiRemPctBadge');
@@ -3195,7 +3057,6 @@
           remStatus.style.color = 'var(--accent-teal)';
         }
 
-        // Hitung & Render Rata-Rata Daily, Weekly, Monthly
         const totalCycleDays = cycleRange.totalDays;
         const elapsedDays = getElapsedDaysInCycle(cycleRange, mData.transactions);
         const remainingDays = Math.max(1, totalCycleDays - elapsedDays + 1);
@@ -3225,26 +3086,20 @@
         document.getElementById('avgMonthlyTag').textContent = `${spentPct}% Pagu`;
         document.getElementById('avgMonthlyVal').textContent = `${formatRp(monthlyTotalActual)} / bulan`;
         document.getElementById('avgMonthlySub').textContent =
-          `Pagu: ${formatRp(totalPagu)} • Pemasukan: ${formatRp(targetIncome)}`;
+          `Pagu: ${formatRp(totalPagu)} • Pemasukan bulanan: ${formatRp(targetIncome)}`;
 
-        // Render Visual Diagram Pie Presisi
         renderPieSection(mData, spentByPos);
 
-        // Filter Pills Kategori
         const uniqueGroups = Array.from(new Set(mData.categories.map((c) => c.category)));
-        if (activeCategoryTab !== 'ALL' && !uniqueGroups.includes(activeCategoryTab)) {
-          activeCategoryTab = 'ALL';
-        }
+        if (activeCategoryTab !== 'ALL' && !uniqueGroups.includes(activeCategoryTab)) activeCategoryTab = 'ALL';
 
         const pillContainer = document.getElementById('categoryFilterPills');
         pillContainer.innerHTML =
           `<button type="button" class="tab-pill ${activeCategoryTab === 'ALL' ? 'active' : ''}" data-tab="ALL">Semua (${mData.categories.length})</button>` +
-          uniqueGroups
-            .map((grp) => {
-              const cnt = mData.categories.filter((c) => c.category === grp).length;
-              return `<button type="button" class="tab-pill ${activeCategoryTab === grp ? 'active' : ''}" data-tab="${escapeHtml(grp)}">${escapeHtml(grp)} (${cnt})</button>`;
-            })
-            .join('');
+          uniqueGroups.map((grp) => {
+            const cnt = mData.categories.filter((c) => c.category === grp).length;
+            return `<button type="button" class="tab-pill ${activeCategoryTab === grp ? 'active' : ''}" data-tab="${escapeHtml(grp)}">${escapeHtml(grp)} (${cnt})</button>`;
+          }).join('');
 
         pillContainer.querySelectorAll('.tab-pill').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -3253,12 +3108,10 @@
           });
         });
 
-        // Kartu Pos Anggaran — Diurutkan berdasarkan Sisa Pagu Terbanyak & dibatasi 3 teratas secara default
         const posGrid = document.getElementById('posGrid');
-        const filteredByGroup =
-          activeCategoryTab === 'ALL'
-            ? mData.categories
-            : mData.categories.filter((c) => c.category === activeCategoryTab);
+        const filteredByGroup = activeCategoryTab === 'ALL'
+          ? mData.categories
+          : mData.categories.filter((c) => c.category === activeCategoryTab);
 
         const sortedCategories = [...filteredByGroup].sort((a, b) => {
           const remA = (Number(a.budget) || 0) - (spentByPos[a.id] || 0);
@@ -3284,77 +3137,75 @@
           }
         } else {
           posSeeMoreWrap.style.display = 'none';
-          posSubtitleEl.innerHTML = `Menampilkan <strong>${totalFilteredPos} pos</strong> anggaran (diurutkan dari sisa pagu terbanyak).`;
+          posSubtitleEl.innerHTML = `Menampilkan <strong>${totalFilteredPos} pos</strong> anggaran.`;
         }
 
-        posGrid.innerHTML = visibleCategories
-          .map((cat) => {
-            const globalIdx = mData.categories.findIndex((c) => c.id === cat.id);
-            const isFirst = globalIdx === 0;
-            const isLast = globalIdx === mData.categories.length - 1;
-            const pal = getPaletteObj(cat.color);
-            const spent = spentByPos[cat.id] || 0;
-            const rem = cat.budget - spent;
-            const ratio = cat.budget > 0 ? (spent / cat.budget) * 100 : spent > 0 ? 100 : 0;
-            const barWidth = Math.min(100, Math.max(0, ratio));
+        posGrid.innerHTML = visibleCategories.map((cat) => {
+          const globalIdx = mData.categories.findIndex((c) => c.id === cat.id);
+          const isFirst = globalIdx === 0;
+          const isLast = globalIdx === mData.categories.length - 1;
+          const pal = getPaletteObj(cat.color);
+          const spent = spentByPos[cat.id] || 0;
+          const rem = cat.budget - spent;
+          const ratio = cat.budget > 0 ? (spent / cat.budget) * 100 : spent > 0 ? 100 : 0;
+          const barWidth = Math.min(100, Math.max(0, ratio));
 
-            let barColor = 'var(--accent-teal)';
-            let remColor = 'var(--accent-teal)';
-            let statusPill = `<span class="pill pill-teal">Aman</span>`;
+          let barColor = 'var(--accent-teal)';
+          let remColor = 'var(--accent-teal)';
+          let statusPill = `<span class="pill pill-teal">Aman</span>`;
 
-            if (ratio >= 100 || rem < 0) {
-              barColor = 'var(--danger)';
-              remColor = 'var(--danger)';
-              statusPill = `<span class="pill pill-danger">${rem < 0 ? 'Overbudget' : 'Habis'}</span>`;
-            } else if (ratio >= 80) {
-              barColor = 'var(--accent-ochre)';
-              remColor = 'var(--accent-ochre)';
-              statusPill = `<span class="pill pill-ochre">${Math.round(ratio)}%</span>`;
-            }
+          if (ratio >= 100 || rem < 0) {
+            barColor = 'var(--danger)';
+            remColor = 'var(--danger)';
+            statusPill = `<span class="pill pill-danger">${rem < 0 ? 'Overbudget' : 'Habis'}</span>`;
+          } else if (ratio >= 80) {
+            barColor = 'var(--accent-ochre)';
+            remColor = 'var(--accent-ochre)';
+            statusPill = `<span class="pill pill-ochre">${Math.round(ratio)}%</span>`;
+          }
 
-            return `
-              <div class="pos-card" style="border-top-color: ${pal.hex};">
-                <div>
-                  <div class="pos-card-top">
-                    <span class="cat-tag" style="background:${pal.soft}; color:${pal.hex};">${escapeHtml(cat.category)}</span>
-                    ${statusPill}
-                  </div>
-                  <div class="pos-title">${escapeHtml(cat.name)}</div>
-
-                  <div class="pos-metrics tabular">
-                    <div class="metric-row">
-                      <span>Pagu Periode:</span>
-                      <button type="button" class="pagu-clickable" data-edit-id="${escapeHtml(cat.id)}" title="Ketuk untuk edit pagu">
-                        ${formatRp(cat.budget)} &#9998;
-                      </button>
-                    </div>
-                    <div class="metric-row">
-                      <span>Terpakai:</span>
-                      <span style="font-weight:600;">${formatRp(spent)}</span>
-                    </div>
-                    <div class="metric-row metric-divider">
-                      <span>Sisa Pagu:</span>
-                      <span style="color:${remColor}; font-weight:800;">${formatRp(rem)}</span>
-                    </div>
-                  </div>
+          return `
+            <div class="pos-card" style="border-top-color: ${pal.hex};">
+              <div>
+                <div class="pos-card-top">
+                  <span class="cat-tag" style="background:${pal.soft}; color:${pal.hex};">${escapeHtml(cat.category)}</span>
+                  ${statusPill}
                 </div>
+                <div class="pos-title">${escapeHtml(cat.name)}</div>
 
-                <div>
-                  <div class="prog-track">
-                    <div class="prog-fill" style="width:${barWidth}%; background:${barColor};"></div>
+                <div class="pos-metrics tabular">
+                  <div class="metric-row">
+                    <span>Pagu Periode:</span>
+                    <button type="button" class="pagu-clickable" data-edit-id="${escapeHtml(cat.id)}">
+                      ${formatRp(cat.budget)} &#9998;
+                    </button>
                   </div>
-                  <div class="pos-card-actions">
-                    <div class="order-btns">
-                      <button type="button" class="btn-outline btn-sm" data-up="${escapeHtml(cat.id)}" ${isFirst ? 'disabled style="opacity:0.4;pointer-events:none;"' : ''} title="Geser naik">&uarr;</button>
-                      <button type="button" class="btn-outline btn-sm" data-down="${escapeHtml(cat.id)}" ${isLast ? 'disabled style="opacity:0.4;pointer-events:none;"' : ''} title="Geser turun">&darr;</button>
-                    </div>
-                    <button type="button" class="btn-outline btn-sm" data-edit-id="${escapeHtml(cat.id)}">Edit Pagu / Pos</button>
+                  <div class="metric-row">
+                    <span>Terpakai:</span>
+                    <span style="font-weight:600;">${formatRp(spent)}</span>
+                  </div>
+                  <div class="metric-row metric-divider">
+                    <span>Sisa Pagu:</span>
+                    <span style="color:${remColor}; font-weight:800;">${formatRp(rem)}</span>
                   </div>
                 </div>
               </div>
-            `;
-          })
-          .join('');
+
+              <div>
+                <div class="prog-track">
+                  <div class="prog-fill" style="width:${barWidth}%; background:${barColor};"></div>
+                </div>
+                <div class="pos-card-actions">
+                  <div class="order-btns">
+                    <button type="button" class="btn-outline btn-sm" data-up="${escapeHtml(cat.id)}" ${isFirst ? 'disabled style="opacity:0.4;pointer-events:none;"' : ''}>&uarr;</button>
+                    <button type="button" class="btn-outline btn-sm" data-down="${escapeHtml(cat.id)}" ${isLast ? 'disabled style="opacity:0.4;pointer-events:none;"' : ''}>&darr;</button>
+                  </div>
+                  <button type="button" class="btn-outline btn-sm" data-edit-id="${escapeHtml(cat.id)}">Edit Pagu / Pos</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
 
         posGrid.querySelectorAll('[data-edit-id]').forEach((el) => {
           el.addEventListener('click', () => {
@@ -3371,29 +3222,28 @@
           el.addEventListener('click', () => movePosOrder(el.getAttribute('data-down'), 1));
         });
 
-        // Update Dropdowns
         const txCatSelect = document.getElementById('txCategory');
         const filterPosSelect = document.getElementById('filterPos');
         const prevTxVal = txCatSelect.value;
         const prevFilterVal = filterPosSelect.value;
 
-        txCatSelect.innerHTML = mData.categories
-          .map((c) => {
-            const rem = c.budget - (spentByPos[c.id] || 0);
-            return `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (Sisa: ${formatRp(rem)})</option>`;
-          })
-          .join('');
+        const activeCats = Array.isArray(mData.categories) && mData.categories.length > 0
+          ? mData.categories
+          : DEFAULT_CATEGORIES.map((c) => ({ ...c }));
+        mData.categories = activeCats;
+
+        txCatSelect.innerHTML = activeCats.map((c) => {
+          const rem = (Number(c.budget) || 0) - (spentByPos[c.id] || 0);
+          return `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (Sisa: ${formatRp(rem)})</option>`;
+        }).join('');
 
         filterPosSelect.innerHTML =
           `<option value="ALL">Semua Pos Anggaran</option>` +
           mData.categories.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
 
         if (mData.categories.some((c) => c.id === prevTxVal)) txCatSelect.value = prevTxVal;
-        if (prevFilterVal === 'ALL' || mData.categories.some((c) => c.id === prevFilterVal)) {
-          filterPosSelect.value = prevFilterVal;
-        }
+        if (prevFilterVal === 'ALL' || mData.categories.some((c) => c.id === prevFilterVal)) filterPosSelect.value = prevFilterVal;
 
-        // Render Riwayat Transaksi — Default hanya 3 transaksi terakhir + tombol See More
         const fPos = filterPosSelect.value;
         const fSearch = document.getElementById('filterSearch').value.trim().toLowerCase();
         const catMap = Object.fromEntries(mData.categories.map((c) => [c.id, c]));
@@ -3421,7 +3271,7 @@
             txSubtitleEl.innerHTML = `Menampilkan semua <strong>${totalFilteredTx} transaksi</strong> (${escapeHtml(cycleRange.labelRange)}).`;
           } else {
             btnToggleTxSeeMore.textContent = `See More (Lihat Semua ${totalFilteredTx} Transaksi)`;
-            txSubtitleEl.innerHTML = `Menampilkan <strong>3 transaksi terakhir</strong> (${escapeHtml(cycleRange.labelRange)}). Ketuk <strong>See More</strong> untuk semua riwayat.`;
+            txSubtitleEl.innerHTML = `Menampilkan <strong>3 transaksi terakhir</strong> (${escapeHtml(cycleRange.labelRange)}).`;
           }
         } else {
           txSeeMoreWrap.style.display = 'none';
@@ -3432,61 +3282,53 @@
         const mobileList = document.getElementById('mobileTxList');
 
         if (visibleTx.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="5" style="padding:26px 14px; text-align:center; color:var(--muted);">Belum ada transaksi pengeluaran untuk siklus periode atau filter ini.</td></tr>`;
-          mobileList.innerHTML = `<div class="empty-box">Belum ada transaksi pengeluaran untuk siklus periode atau filter ini.</div>`;
+          tbody.innerHTML = `<tr><td colspan="5" style="padding:26px 14px; text-align:center; color:var(--muted);">Belum ada transaksi pengeluaran untuk periode atau filter ini.</td></tr>`;
+          mobileList.innerHTML = `<div class="empty-box">Belum ada transaksi pengeluaran untuk periode atau filter ini.</div>`;
           return;
         }
 
-        tbody.innerHTML = visibleTx
-          .map((tx) => {
-            const posObj = catMap[tx.categoryId];
-            const pal = getPaletteObj(posObj ? posObj.color : 'teal');
-            const posLabel = posObj
-              ? `<span class="cat-tag" style="background:${pal.soft}; color:${pal.hex};">${escapeHtml(posObj.name)}</span>`
-              : `<span style="color:var(--muted); font-style:italic;">Pos Dihapus</span>`;
+        tbody.innerHTML = visibleTx.map((tx) => {
+          const posObj = catMap[tx.categoryId];
+          const pal = getPaletteObj(posObj ? posObj.color : 'teal');
+          const posLabel = posObj
+            ? `<span class="cat-tag" style="background:${pal.soft}; color:${pal.hex};">${escapeHtml(posObj.name)}</span>`
+            : `<span style="color:var(--muted); font-style:italic;">Pos Dihapus</span>`;
+          return `
+            <tr>
+              <td class="tabular" style="white-space:nowrap;">${escapeHtml(tx.date)}</td>
+              <td>${posLabel}</td>
+              <td>${escapeHtml(tx.note)}</td>
+              <td class="text-right tabular" style="font-weight:700; white-space:nowrap;">${formatRp(tx.amount)}</td>
+              <td class="text-center">
+                <button type="button" class="btn-danger-soft btn-sm" data-del-tx="${escapeHtml(tx.id)}">Hapus</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
 
-            return `
-              <tr>
-                <td class="tabular" style="white-space:nowrap;">${escapeHtml(tx.date)}</td>
-                <td>${posLabel}</td>
-                <td>${escapeHtml(tx.note)}</td>
-                <td class="text-right tabular" style="font-weight:700; white-space:nowrap;">${formatRp(tx.amount)}</td>
-                <td class="text-center">
-                  <button type="button" class="btn-danger-soft btn-sm" data-del-tx="${escapeHtml(tx.id)}">Hapus</button>
-                </td>
-              </tr>
-            `;
-          })
-          .join('');
-
-        mobileList.innerHTML = visibleTx
-          .map((tx) => {
-            const posObj = catMap[tx.categoryId];
-            const pal = getPaletteObj(posObj ? posObj.color : 'teal');
-            const posLabel = posObj
-              ? `<span class="cat-tag" style="background:${pal.soft}; color:${pal.hex};">${escapeHtml(posObj.name)}</span>`
-              : `<span style="color:var(--muted); font-style:italic; font-size:0.75rem;">Pos Dihapus</span>`;
-
-            return `
-              <div class="mobile-tx-card">
-                <div class="mobile-tx-top">
-                  ${posLabel}
-                  <span class="mobile-tx-date tabular">${escapeHtml(tx.date)}</span>
-                </div>
-                <div class="mobile-tx-note">${escapeHtml(tx.note)}</div>
-                <div class="mobile-tx-bottom">
-                  <span class="mobile-tx-amount tabular">${formatRp(tx.amount)}</span>
-                  <button type="button" class="btn-danger-soft btn-sm" data-del-tx="${escapeHtml(tx.id)}">Hapus</button>
-                </div>
+        mobileList.innerHTML = visibleTx.map((tx) => {
+          const posObj = catMap[tx.categoryId];
+          const pal = getPaletteObj(posObj ? posObj.color : 'teal');
+          const posLabel = posObj
+            ? `<span class="cat-tag" style="background:${pal.soft}; color:${pal.hex};">${escapeHtml(posObj.name)}</span>`
+            : `<span style="color:var(--muted); font-style:italic; font-size:0.75rem;">Pos Dihapus</span>`;
+          return `
+            <div class="mobile-tx-card">
+              <div class="mobile-tx-top">
+                ${posLabel}
+                <span class="mobile-tx-date tabular">${escapeHtml(tx.date)}</span>
               </div>
-            `;
-          })
-          .join('');
+              <div class="mobile-tx-note">${escapeHtml(tx.note)}</div>
+              <div class="mobile-tx-bottom">
+                <span class="mobile-tx-amount tabular">${formatRp(tx.amount)}</span>
+                <button type="button" class="btn-danger-soft btn-sm" data-del-tx="${escapeHtml(tx.id)}">Hapus</button>
+              </div>
+            </div>
+          `;
+        }).join('');
 
         document.querySelectorAll('[data-del-tx]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            askDeleteTransaction(btn.getAttribute('data-del-tx'));
-          });
+          btn.addEventListener('click', () => askDeleteTransaction(btn.getAttribute('data-del-tx')));
         });
       }
 
@@ -3495,12 +3337,10 @@
         const storeInit = loadStore();
         const cycleStartDay = clampStartDay(storeInit.cycleStartDay);
 
-        // Tentukan periode buku aktif otomatis berdasarkan siklus gajian (misal tgl 25 Nov - 24 Des -> '2026-11')
         const activeCyclePeriod = getCurrentCyclePeriodKey(cycleStartDay);
-        monthPicker.value = activeCyclePeriod;
-        document.getElementById('txDate').value = getDefaultDateForCycle(activeCyclePeriod, cycleStartDay);
+        monthPicker.value = storeInit.months[activeCyclePeriod] ? activeCyclePeriod : '2026-11';
+        document.getElementById('txDate').value = getDefaultDateForCycle(monthPicker.value, cycleStartDay);
 
-        // Terapkan urutan tata letak fleksibel tersimpan (default: Catat Pengeluaran Harian di atas)
         applyModuleOrder(getSavedModuleOrder());
         setupModuleDragAndDrop();
 
@@ -3511,18 +3351,15 @@
           btn.addEventListener('click', () => moveModuleSection(btn.getAttribute('data-mod-down'), 1));
         });
 
-        // Tombol See More / See Less untuk Pos & Riwayat Transaksi
         document.getElementById('btnTogglePosSeeMore').addEventListener('click', () => {
           showAllPos = !showAllPos;
           render();
         });
-
         document.getElementById('btnToggleTxSeeMore').addEventListener('click', () => {
           showAllTx = !showAllTx;
           render();
         });
 
-        // Modal Pengaturan Siklus Pembukuan (Set Up Awal)
         document.getElementById('btnOpenCycleModal').addEventListener('click', openCycleModal);
         document.getElementById('headerCycleRangePill').addEventListener('click', openCycleModal);
         document.getElementById('btnBannerEditCycle').addEventListener('click', openCycleModal);
@@ -3536,8 +3373,7 @@
         document.querySelectorAll('[data-preset-day]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const d = btn.getAttribute('data-preset-day');
-            const sel = document.getElementById('cycleStartDaySelect');
-            sel.value = d;
+            document.getElementById('cycleStartDaySelect').value = d;
             updateCycleModalPreview(d);
           });
         });
@@ -3546,36 +3382,24 @@
           e.preventDefault();
           const newStartDay = clampStartDay(document.getElementById('cycleStartDaySelect').value);
           const autoReorg = document.getElementById('chkAutoReorganizeTx').checked;
-
           const store = loadStore();
           store.cycleStartDay = newStartDay;
-
-          if (autoReorg) {
-            reorganizeTransactionsByCycle(store, newStartDay);
-          }
-
+          if (autoReorg) reorganizeTransactionsByCycle(store, newStartDay);
           const newActivePeriod = getCurrentCyclePeriodKey(newStartDay);
-          monthPicker.value = newActivePeriod;
-          document.getElementById('txDate').value = getDefaultDateForCycle(newActivePeriod, newStartDay);
-
+          if (store.months[newActivePeriod]) monthPicker.value = newActivePeriod;
+          document.getElementById('txDate').value = getDefaultDateForCycle(monthPicker.value, newStartDay);
           saveStore(store, false, `Atur siklus pembukuan mulai Tgl ${newStartDay}`);
           closeCycleModal();
           render();
-          showToast(
-            newStartDay === 1
-              ? 'Siklus pembukuan diatur ke Tgl 1 s/d akhir bulan.'
-              : `Siklus pembukuan diatur ke Tgl ${newStartDay} s/d Tgl ${newStartDay - 1} bln berikutnya.`
-          );
+          showToast('Pengaturan siklus pembukuan disimpan.');
         });
 
-        // Tombol Tarik Transaksi Masuk Siklus Aktif
         document.getElementById('btnSyncMisplacedTx').addEventListener('click', () => {
           const store = loadStore();
           const startDay = clampStartDay(store.cycleStartDay);
-          const currPeriod = monthPicker.value || getCurrentCyclePeriodKey(startDay);
+          const currPeriod = monthPicker.value || '2026-11';
           const range = getCycleRange(currPeriod, startDay);
           const targetMonth = ensureMonth(store, currPeriod);
-
           const existingIds = new Set(targetMonth.transactions.map((t) => t.id));
           let pulledCount = 0;
 
@@ -3583,12 +3407,10 @@
             if (mKey === currPeriod) return;
             const otherList = store.months[mKey].transactions || [];
             const keepInOther = [];
-
             otherList.forEach((tx) => {
               if (tx && tx.date >= range.startIso && tx.date <= range.endIso) {
                 if (!existingIds.has(tx.id)) {
-                  const hasCat = targetMonth.categories.some((c) => c.id === tx.categoryId);
-                  if (!hasCat && targetMonth.categories.length > 0) {
+                  if (!targetMonth.categories.some((c) => c.id === tx.categoryId) && targetMonth.categories.length > 0) {
                     tx.categoryId = targetMonth.categories[0].id;
                   }
                   targetMonth.transactions.push(tx);
@@ -3599,7 +3421,6 @@
                 keepInOther.push(tx);
               }
             });
-
             store.months[mKey].transactions = keepInOther;
           });
 
@@ -3607,17 +3428,15 @@
             showToast(`Semua transaksi rentang ${range.labelRange} sudah berada di buku ${currPeriod}.`);
             return;
           }
-
           targetMonth.transactions.sort((a, b) => String(b.date).localeCompare(String(a.date)));
           saveStore(store, false, `Tarik ${pulledCount} transaksi ke siklus ${currPeriod}`);
           render();
-          showToast(`Berhasil menarik ${pulledCount} transaksi masuk ke buku periode ${currPeriod}!`);
+          showToast(`Berhasil menarik ${pulledCount} transaksi masuk ke buku ${currPeriod}!`);
         });
 
-        // Inisialisasi Auto-Backup awal jika belum ada snapshot
         const existingBackups = loadAutoBackups();
         if (existingBackups.length === 0) {
-          recordAutoBackup(loadStore(), 'Inisialisasi awal');
+          recordAutoBackup(loadStore(), 'Inisialisasi awal (CSV 2026-11)');
         } else {
           updateAutoBackupBadge(existingBackups[0]);
         }
@@ -3643,8 +3462,7 @@
         document.querySelectorAll('[data-adj]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const delta = parseInt(btn.getAttribute('data-adj'), 10);
-            const currentVal = parseDigits(posBudgetEl.value);
-            const nextVal = Math.max(0, currentVal + delta);
+            const nextVal = Math.max(0, parseDigits(posBudgetEl.value) + delta);
             posBudgetEl.value = nextVal > 0 ? nextVal.toLocaleString('id-ID') : '0';
           });
         });
@@ -3660,38 +3478,22 @@
           const name = document.getElementById('posNameInput').value.trim();
           const category = document.getElementById('posCategoryInput').value.trim() || 'Lainnya';
           const budget = parseDigits(posBudgetEl.value);
-
-          if (!name) {
-            showToast('Nama pos anggaran wajib diisi.', 'warn');
-            return;
-          }
+          if (!name) { showToast('Nama pos anggaran wajib diisi.', 'warn'); return; }
 
           const store = loadStore();
           const mData = ensureMonth(store, monthKey);
-
           if (editId) {
             const target = mData.categories.find((c) => c.id === editId);
             if (target) {
-              target.name = name;
-              target.category = category;
-              target.budget = budget;
-              target.color = modalSelectedColor;
+              target.name = name; target.category = category; target.budget = budget; target.color = modalSelectedColor;
               saveStore(store, false, `Edit pos: ${name}`);
-              closePosModal();
-              render();
+              closePosModal(); render();
               showToast(`Pagu "${name}" diperbarui menjadi ${formatRp(budget)}.`);
             }
           } else {
-            mData.categories.push({
-              id: `pos_${Date.now()}`,
-              name,
-              category,
-              budget,
-              color: modalSelectedColor
-            });
+            mData.categories.push({ id: `pos_${Date.now()}`, name, category, budget, color: modalSelectedColor });
             saveStore(store, false, `Tambah pos: ${name}`);
-            closePosModal();
-            render();
+            closePosModal(); render();
             showToast(`Pos baru "${name}" (${formatRp(budget)}) ditambahkan.`);
           }
         });
@@ -3700,33 +3502,22 @@
           const monthKey = monthPicker.value;
           const editId = document.getElementById('editPosId').value;
           if (!editId) return;
-
           const store = loadStore();
           const mData = ensureMonth(store, monthKey);
-          if (mData.categories.length <= 1) {
-            showToast('Minimal harus tersisa 1 pos anggaran.', 'warn');
-            return;
-          }
-
+          if (mData.categories.length <= 1) { showToast('Minimal harus tersisa 1 pos anggaran.', 'warn'); return; }
           const posObj = mData.categories.find((c) => c.id === editId);
           const relatedTx = mData.transactions.filter((t) => t.categoryId === editId);
-
           if (relatedTx.length > 0) {
-            const deleteTxToo = document.getElementById('chkDeleteTxToo').checked;
-            if (deleteTxToo) {
+            if (document.getElementById('chkDeleteTxToo').checked) {
               mData.transactions = mData.transactions.filter((t) => t.categoryId !== editId);
             } else {
               const targetId = document.getElementById('deleteMoveTargetSelect').value;
-              mData.transactions.forEach((t) => {
-                if (t.categoryId === editId) t.categoryId = targetId;
-              });
+              mData.transactions.forEach((t) => { if (t.categoryId === editId) t.categoryId = targetId; });
             }
           }
-
           mData.categories = mData.categories.filter((c) => c.id !== editId);
           saveStore(store, false, `Hapus pos: ${posObj ? posObj.name : ''}`);
-          closePosModal();
-          render();
+          closePosModal(); render();
           showToast(`Pos "${posObj ? posObj.name : ''}" dihapus.`, 'warn');
         });
 
@@ -3749,8 +3540,7 @@
           const mData = ensureMonth(store, monthPicker.value);
           mData.targetIncome = val;
           saveStore(store, false, `Ubah pemasukan bulanan: ${formatRp(val)}`);
-          closeTargetModal();
-          render();
+          closeTargetModal(); render();
           showToast(`Pemasukan bulanan periode diubah ke ${formatRp(val)}.`);
         });
 
@@ -3758,7 +3548,7 @@
           e.preventDefault();
           const store = loadStore();
           const startDay = clampStartDay(store.cycleStartDay);
-          const activePeriod = monthPicker.value || getCurrentCyclePeriodKey(startDay);
+          const activePeriod = monthPicker.value || '2026-11';
           const date = document.getElementById('txDate').value || getDefaultDateForCycle(activePeriod, startDay);
           const categoryId = document.getElementById('txCategory').value;
           const note = document.getElementById('txNote').value.trim();
@@ -3771,27 +3561,18 @@
 
           const targetPeriod = getPeriodKeyForDate(date, startDay);
           const targetMonthData = ensureMonth(store, targetPeriod);
-
           let resolvedCategoryId = categoryId;
           if (!targetMonthData.categories.some((c) => c.id === resolvedCategoryId) && targetMonthData.categories.length > 0) {
             resolvedCategoryId = targetMonthData.categories[0].id;
           }
-
           const posObj = targetMonthData.categories.find((c) => c.id === resolvedCategoryId);
 
           targetMonthData.transactions.unshift({
             id: `tx_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
-            date,
-            categoryId: resolvedCategoryId,
-            note,
-            amount
+            date, categoryId: resolvedCategoryId, note, amount
           });
-
           targetMonthData.transactions.sort((a, b) => String(b.date).localeCompare(String(a.date)));
-
-          if (targetPeriod !== activePeriod) {
-            monthPicker.value = targetPeriod;
-          }
+          if (targetPeriod !== activePeriod) monthPicker.value = targetPeriod;
 
           saveStore(store, false, `Catat pengeluaran: ${note} (${formatRp(amount)})`);
           document.getElementById('txNote').value = '';
@@ -3799,16 +3580,9 @@
           render();
 
           if (posObj) {
-            const spent = targetMonthData.transactions
-              .filter((t) => t.categoryId === resolvedCategoryId)
-              .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const spent = targetMonthData.transactions.filter((t) => t.categoryId === resolvedCategoryId).reduce((s, t) => s + (Number(t.amount) || 0), 0);
             const rem = posObj.budget - spent;
-            const periodNote = targetPeriod !== activePeriod ? ` [Masuk Buku ${targetPeriod}]` : '';
-            if (rem < 0) {
-              showToast(`Tercatat${periodNote}! Pos "${posObj.name}" overbudget ${formatRp(Math.abs(rem))}.`, 'error');
-            } else {
-              showToast(`Tercatat ${formatRp(amount)}${periodNote} • Sisa ${posObj.name}: ${formatRp(rem)}`);
-            }
+            showToast(`Tercatat ${formatRp(amount)} • Sisa ${posObj.name}: ${formatRp(rem)}`, rem < 0 ? 'error' : 'info');
           }
         });
 
@@ -3818,15 +3592,10 @@
           const prevDate = new Date(y, m - 2, 1);
           const prevKey = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
           const store = loadStore();
-
-          if (!store.months[prevKey]) {
-            showToast(`Data buku periode sebelumnya (${prevKey}) belum ada.`, 'warn');
-            return;
-          }
-
+          if (!store.months[prevKey]) { showToast(`Data buku ${prevKey} belum ada.`, 'warn'); return; }
           openConfirm({
             title: `Salin Pagu dari ${prevKey}?`,
-            desc: `Susunan pos dan nominal pagu dari buku ${prevKey} akan disalin ke ${curr}. Transaksi di ${curr} tidak terhapus.`,
+            desc: `Susunan pos dan nominal pagu dari ${prevKey} akan disalin ke ${curr}.`,
             okText: 'Salin Pagu',
             onConfirm: () => {
               const st = loadStore();
@@ -3843,8 +3612,8 @@
         document.getElementById('btnResetDefault').addEventListener('click', () => {
           const curr = monthPicker.value;
           openConfirm({
-            title: `Reset Buku ${curr} ke Data Cadangan Awal?`,
-            desc: 'Data pos dan transaksi pada buku periode ini akan dikembalikan ke data cadangan awal Anda.',
+            title: `Reset Buku ${curr} ke Data Awal?`,
+            desc: 'Data pos dan transaksi pada buku periode ini akan dikembalikan ke data awal CSV.',
             okText: 'Reset Default',
             danger: true,
             onConfirm: () => {
@@ -3858,22 +3627,16 @@
                 md.transactions = [];
               }
               saveStore(st, false, `Reset default buku ${curr}`);
-              activeCategoryTab = 'ALL';
-              showAllPos = false;
-              showAllTx = false;
+              activeCategoryTab = 'ALL'; showAllPos = false; showAllTx = false;
               render();
-              showToast(`Buku ${curr} dikembalikan ke data cadangan awal.`);
+              showToast(`Buku ${curr} dikembalikan ke data awal.`);
             }
           });
         });
 
         document.getElementById('btnOpenRestoreModal').addEventListener('click', openRestoreModal);
-        document.getElementById('btnCloseRestoreModal').addEventListener('click', () => {
-          document.getElementById('restoreModal').classList.remove('open');
-        });
-        document.getElementById('btnDoneRestoreModal').addEventListener('click', () => {
-          document.getElementById('restoreModal').classList.remove('open');
-        });
+        document.getElementById('btnCloseRestoreModal').addEventListener('click', () => document.getElementById('restoreModal').classList.remove('open'));
+        document.getElementById('btnDoneRestoreModal').addEventListener('click', () => document.getElementById('restoreModal').classList.remove('open'));
 
         document.getElementById('btnResetLayoutOrder').addEventListener('click', () => {
           saveAndApplyModuleOrder([...DEFAULT_MODULE_ORDER], false);
@@ -3881,8 +3644,7 @@
         });
 
         document.getElementById('btnBackupJson').addEventListener('click', () => {
-          const store = loadStore();
-          const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+          const blob = new Blob([JSON.stringify(loadStore(), null, 2)], { type: 'application/json' });
           const a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
           a.download = `family_expense_backup_${monthPicker.value}.json`;
@@ -3907,11 +3669,19 @@
               document.getElementById('restoreModal').classList.remove('open');
               openConfirm({
                 title: 'Pulihkan Data dari File JSON?',
-                desc: 'Data pos dan transaksi di browser akan digantikan dengan isi file backup JSON ini.',
+                desc: 'Data pos dan transaksi di browser akan digantikan dengan isi file JSON ini.',
                 okText: 'Pulihkan Data',
                 onConfirm: () => {
-                  const normalized = normalizeStore(parsed);
-                  saveStore(normalized, false, 'Impor file JSON eksternal');
+                  const restored = normalizeStore(parsed);
+                  saveStore(restored, false, 'Impor file JSON eksternal');
+                  const keys = Object.keys(restored.months || {}).sort();
+                  if (keys.length > 0 && !restored.months[monthPicker.value]) {
+                    monthPicker.value = keys[keys.length - 1];
+                  }
+                  document.getElementById('txDate').value = getDefaultDateForCycle(monthPicker.value, restored.cycleStartDay);
+                  activeCategoryTab = 'ALL';
+                  showAllPos = false;
+                  showAllTx = false;
                   render();
                   showToast('Data berhasil dipulihkan dari file JSON!');
                 }
@@ -3926,9 +3696,7 @@
         document.getElementById('btnDownloadPiePng').addEventListener('click', downloadPieChartPng);
 
         document.getElementById('btnExportReport').addEventListener('click', () => {
-          showAllPos = true;
-          showAllTx = true;
-          render();
+          showAllPos = true; showAllTx = true; render();
           showToast('Membuka pratinjau cetak laporan lengkap beserta Diagram Pie...');
           setTimeout(() => window.print(), 250);
         });
@@ -3949,34 +3717,23 @@
           const elapsedDays = getElapsedDaysInCycle(cycleRange, mData.transactions);
 
           const rows = [];
-          // BAGIAN 1: RINGKASAN POS ANGGARAN & TOTAL
-          rows.push(`"RINGKASAN POS ANGGARAN BUKU ${curr} (${cycleRange.labelRange})"`);
-          rows.push('Pos Anggaran,Kelompok Kategori,Pagu Periode (Rp),Terpakai (Rp),Sisa Pagu (Rp),Persentase Terpakai');
+          rows.push(`"RINGKASAN POS ANGGARAN BULAN ${curr} (${cycleRange.labelRange})"`);
+          rows.push('Pos Anggaran,Kelompok Kategori,Pagu Bulanan (Rp),Terpakai (Rp),Sisa Pagu (Rp),Persentase Terpakai');
 
-          let sumPagu = 0;
-          let sumSpent = 0;
-          let sumRem = 0;
-
+          let sumPagu = 0, sumSpent = 0, sumRem = 0;
           mData.categories.forEach((cat) => {
             const pagu = Number(cat.budget) || 0;
             const spent = spentByPos[cat.id] || 0;
             const rem = pagu - spent;
             const pct = pagu > 0 ? ((spent / pagu) * 100).toFixed(1) + '%' : (spent > 0 ? '100.0%' : '0.0%');
-
-            sumPagu += pagu;
-            sumSpent += spent;
-            sumRem += rem;
-
-            rows.push(
-              `"${String(cat.name).replace(/"/g, '""')}","${String(cat.category).replace(/"/g, '""')}",${pagu},${spent},${rem},"${pct}"`
-            );
+            sumPagu += pagu; sumSpent += spent; sumRem += rem;
+            rows.push(`"${String(cat.name).replace(/"/g, '""')}","${String(cat.category).replace(/"/g, '""')}",${pagu},${spent},${rem},"${pct}"`);
           });
 
           const totalPct = sumPagu > 0 ? ((sumSpent / sumPagu) * 100).toFixed(1) + '%' : '0.0%';
           rows.push(`"TOTAL KESELURUHAN","",${sumPagu},${sumSpent},${sumRem},"${totalPct}"`);
           rows.push('');
 
-          // BAGIAN 1B: RATA-RATA PENGELUARAN (DAILY, WEEKLY, MONTHLY)
           const dailyAvg = Math.round(sumSpent / elapsedDays);
           const weeklyAvg = Math.round(dailyAvg * 7);
           rows.push(`"RATA-RATA PENGELUARAN SIKLUS (${elapsedDays} dari ${totalCycleDays} hari)"`);
@@ -3986,8 +3743,7 @@
           rows.push(`"Total Bulanan (Monthly)",${sumSpent},"Akumulasi 1 siklus aktif"`);
           rows.push('');
 
-          // BAGIAN 2: RINCIAN CATATAN PENGELUARAN HARIAN & TOTAL
-          rows.push(`"RINCIAN CATATAN PENGELUARAN HARIAN BUKU ${curr} (${cycleRange.labelRange})"`);
+          rows.push(`"RINCIAN CATATAN PENGELUARAN HARIAN BULAN ${curr} (${cycleRange.labelRange})"`);
           rows.push('Tanggal,Pos Anggaran,Keterangan,Nominal (Rp)');
 
           let totalDailyExpense = 0;
@@ -4001,8 +3757,7 @@
 
           rows.push(`"TOTAL PENGELUARAN HARIAN","","",${totalDailyExpense}`);
 
-          const csvContent = '﻿' + rows.join('
-');
+          const csvContent = '\uFEFF' + rows.join('\n');
           const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
           const a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
