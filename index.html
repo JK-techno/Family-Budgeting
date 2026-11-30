@@ -390,7 +390,7 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
     @media (max-width: 960px) {
@@ -457,6 +457,98 @@
       word-break: break-word;
     }
 
+    /* =====================================================================
+       PANEL RATA-RATA PENGELUARAN (DAILY / WEEKLY / MONTHLY)
+       ===================================================================== */
+    .avg-summary-card {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .avg-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .avg-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .avg-note {
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .avg-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .avg-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .avg-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      min-width: 0;
+    }
+
+    .avg-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .avg-box-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .avg-box-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .avg-box-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
     .pill {
       display: inline-flex;
       align-items: center;
@@ -468,6 +560,7 @@
     }
 
     .pill-teal { background: var(--accent-teal-soft); color: var(--accent-teal); }
+    .pill-blue { background: var(--accent-blue-soft); color: var(--accent-blue); }
     .pill-ochre { background: var(--accent-ochre-soft); color: var(--accent-ochre); }
     .pill-danger { background: var(--danger-soft); color: var(--danger); }
 
@@ -1480,7 +1573,7 @@
       .topbar, .cycle-setup-banner, .drag-handle, .module-controls, #module-expense-form, .pos-card-actions, .filter-pills, .table-filters, .see-more-bar, .toast-stack, .footer-shell, button {
         display: none !important;
       }
-      .page-module, .kpi-card, .pos-card {
+      .page-module, .kpi-card, .avg-summary-card, .pos-card {
         box-shadow: none !important;
         border: 1px solid #cccccc !important;
         background: #ffffff !important;
@@ -1550,8 +1643,8 @@
     <section class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-top">
-          <span class="kpi-label">Target Sisa Gaji</span>
-          <button type="button" class="btn-outline btn-sm" id="btnEditTargetIncome">Ubah Target</button>
+          <span class="kpi-label">Pemasukan bulanan</span>
+          <button type="button" class="btn-outline btn-sm" id="btnEditTargetIncome">Ubah Pemasukan</button>
         </div>
         <div class="kpi-val tabular" id="kpiTargetIncome">Rp18.000.000</div>
         <div class="kpi-sub tabular" id="kpiUnallocatedNote">Pas 100% teralokasi ke pos</div>
@@ -1582,6 +1675,46 @@
         </div>
         <div class="kpi-val tabular" id="kpiTotalRemaining" style="color: var(--accent-teal);">Rp18.000.000</div>
         <div class="kpi-sub" id="kpiRemStatus">Aman terkendali</div>
+      </div>
+    </section>
+
+    <!-- Kartu Rata-Rata Pengeluaran (Daily, Weekly, Monthly) -->
+    <section class="avg-summary-card" aria-label="Rata-rata Pengeluaran">
+      <div class="avg-header">
+        <div class="avg-title">
+          <span>&#128202; Rata-Rata Pengeluaran Siklus</span>
+          <span class="pill pill-blue tabular" id="avgCycleDaysBadge">30 Hari Siklus</span>
+        </div>
+        <div class="avg-note" id="avgCalcContext">Berdasarkan realisasi pengeluaran vs batas aman sisa pagu</div>
+      </div>
+
+      <div class="avg-grid">
+        <div class="avg-box">
+          <div class="avg-box-top">
+            <span class="avg-box-label">Rata-Rata Harian (Daily)</span>
+            <span class="pill pill-teal" id="avgDailyElapsedTag">Berjalan</span>
+          </div>
+          <div class="avg-box-val tabular" id="avgDailyVal">Rp0 / hari</div>
+          <div class="avg-box-sub tabular" id="avgDailySub">Batas aman harian: Rp0 / hari</div>
+        </div>
+
+        <div class="avg-box">
+          <div class="avg-box-top">
+            <span class="avg-box-label">Rata-Rata Mingguan (Weekly)</span>
+            <span class="pill pill-blue" id="avgWeeklyTag">Per 7 Hari</span>
+          </div>
+          <div class="avg-box-val tabular" id="avgWeeklyVal">Rp0 / minggu</div>
+          <div class="avg-box-sub tabular" id="avgWeeklySub">Batas aman mingguan: Rp0 / minggu</div>
+        </div>
+
+        <div class="avg-box">
+          <div class="avg-box-top">
+            <span class="avg-box-label">Rata-Rata Bulanan (Monthly)</span>
+            <span class="pill pill-ochre" id="avgMonthlyTag">1 Siklus</span>
+          </div>
+          <div class="avg-box-val tabular" id="avgMonthlyVal">Rp0 / bulan</div>
+          <div class="avg-box-sub tabular" id="avgMonthlySub">Pagu bulanan: Rp0 • Sisa: Rp0</div>
+        </div>
       </div>
     </section>
 
@@ -1854,16 +1987,16 @@
     </div>
   </div>
 
-  <!-- MODAL 2: Edit Target Sisa Gaji -->
+  <!-- MODAL 2: Edit Pemasukan Bulanan -->
   <div class="modal-backdrop" id="targetModal" role="dialog" aria-modal="true" aria-labelledby="targetModalTitle">
     <div class="modal-box" style="max-width: 400px;">
       <div class="modal-header">
-        <h3 id="targetModalTitle">Ubah Target Sisa Gaji Periode</h3>
+        <h3 id="targetModalTitle">Ubah Pemasukan Bulanan Periode</h3>
         <button type="button" class="btn-outline btn-sm" id="btnCloseTargetModal">Tutup</button>
       </div>
       <form id="targetForm">
         <div class="form-field">
-          <label for="targetIncomeInput">Total Dana Sisa Gaji Siap Bagi (Rp)</label>
+          <label for="targetIncomeInput">Total Pemasukan Bulanan Siap Bagi (Rp)</label>
           <input type="text" id="targetIncomeInput" inputmode="numeric" required style="font-weight:800; font-size:1rem;" />
           <p style="font-size: 0.75rem; color: var(--muted); margin-top: 6px;">
             Acuan pembanding terhadap total pagu seluruh pos anggaran Anda pada periode ini.
@@ -1871,7 +2004,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn-outline" id="btnCancelTargetModal">Batal</button>
-          <button type="submit" class="btn-primary">Simpan Target</button>
+          <button type="submit" class="btn-primary">Simpan Pemasukan</button>
         </div>
       </form>
     </div>
@@ -2022,6 +2155,12 @@
         return `${year}-${String(month1to12).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
       }
 
+      function parseIsoDateLocal(isoStr) {
+        const parts = String(isoStr || '').split('-').map(Number);
+        if (parts.length !== 3 || !parts[0]) return new Date();
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+
       function getTodayIsoLocal() {
         const d = new Date();
         return toIsoDate(d.getFullYear(), d.getMonth() + 1, d.getDate());
@@ -2038,32 +2177,32 @@
         const startDay = clampStartDay(startDayRaw);
         const [year, month] = String(monthKey).split('-').map(Number);
         const startIso = toIsoDate(year, month, startDay);
+        let endIso;
+        let endDay;
 
         if (startDay === 1) {
           const lastDayOfMonth = new Date(year, month, 0).getDate();
-          const endIso = toIsoDate(year, month, lastDayOfMonth);
-          return {
-            startDay: 1,
-            endDay: lastDayOfMonth,
-            startIso,
-            endIso,
-            labelShort: `Tgl 1 – Akhir Bln`,
-            labelRange: `${formatShortDateId(startIso)} – ${formatShortDateId(endIso)}`
-          };
+          endDay = lastDayOfMonth;
+          endIso = toIsoDate(year, month, lastDayOfMonth);
+        } else {
+          const nextDate = new Date(year, month, 1);
+          const nextYear = nextDate.getFullYear();
+          const nextMonth = nextDate.getMonth() + 1;
+          endDay = startDay - 1;
+          endIso = toIsoDate(nextYear, nextMonth, endDay);
         }
 
-        const nextDate = new Date(year, month, 1);
-        const nextYear = nextDate.getFullYear();
-        const nextMonth = nextDate.getMonth() + 1;
-        const endDay = startDay - 1;
-        const endIso = toIsoDate(nextYear, nextMonth, endDay);
+        const startDateObj = parseIsoDateLocal(startIso);
+        const endDateObj = parseIsoDateLocal(endIso);
+        const totalDays = Math.max(1, Math.round((endDateObj - startDateObj) / 86400000) + 1);
 
         return {
           startDay,
           endDay,
           startIso,
           endIso,
-          labelShort: `Tgl ${startDay} – ${endDay}`,
+          totalDays,
+          labelShort: startDay === 1 ? 'Tgl 1 – Akhir Bln' : `Tgl ${startDay} – ${endDay}`,
           labelRange: `${formatShortDateId(startIso)} – ${formatShortDateId(endIso)}`
         };
       }
@@ -2093,6 +2232,30 @@
           return todayIso;
         }
         return range.startIso;
+      }
+
+      // Hitung jumlah hari berjalan pada siklus untuk rata-rata daily & weekly
+      function getElapsedDaysInCycle(cycleRange, transactions) {
+        const todayIso = getTodayIsoLocal();
+        const startDateObj = parseIsoDateLocal(cycleRange.startIso);
+        const endDateObj = parseIsoDateLocal(cycleRange.endIso);
+
+        if (todayIso > cycleRange.endIso) {
+          return cycleRange.totalDays;
+        }
+        if (todayIso >= cycleRange.startIso && todayIso <= cycleRange.endIso) {
+          const todayObj = parseIsoDateLocal(todayIso);
+          return Math.max(1, Math.min(cycleRange.totalDays, Math.round((todayObj - startDateObj) / 86400000) + 1));
+        }
+        // Jika periode masa depan (belum dimulai) tapi sudah ada transaksi, gunakan tanggal transaksi terakhir
+        if (Array.isArray(transactions) && transactions.length > 0) {
+          const maxTxDate = transactions.reduce((maxD, t) => (t.date > maxD ? t.date : maxD), cycleRange.startIso);
+          if (maxTxDate >= cycleRange.startIso && maxTxDate <= cycleRange.endIso) {
+            const maxObj = parseIsoDateLocal(maxTxDate);
+            return Math.max(1, Math.round((maxObj - startDateObj) / 86400000) + 1);
+          }
+        }
+        return cycleRange.totalDays;
       }
 
       // =====================================================================
@@ -2174,7 +2337,7 @@
             }
           }
 
-          // Migrasi otomatis dari versi localStorage sebelumnya (v8 / v7 / v6 / v5)
+          // Migrasi otomatis dari versi localStorage sebelumnya
           for (const legacyKey of LEGACY_KEYS) {
             const legacyRaw = localStorage.getItem(legacyKey);
             if (legacyRaw) {
@@ -2979,7 +3142,7 @@
         const spentPct = totalPagu > 0 ? Math.round((totalSpent / totalPagu) * 100) : 0;
         const remPct = totalPagu > 0 ? Math.max(0, 100 - spentPct) : 0;
 
-        // KPI 1: Target Sisa Gaji
+        // KPI 1: Pemasukan bulanan
         document.getElementById('kpiTargetIncome').textContent = formatRp(targetIncome);
         const unallocEl = document.getElementById('kpiUnallocatedNote');
         if (unallocated === 0) {
@@ -2989,7 +3152,7 @@
           unallocEl.textContent = `Belum dialokasikan: ${formatRp(unallocated)}`;
           unallocEl.style.color = 'var(--accent-ochre)';
         } else {
-          unallocEl.textContent = `Melebihi target: ${formatRp(Math.abs(unallocated))}`;
+          unallocEl.textContent = `Melebihi pemasukan: ${formatRp(Math.abs(unallocated))}`;
           unallocEl.style.color = 'var(--danger)';
         }
 
@@ -3031,6 +3194,38 @@
           remStatus.textContent = 'Aman terkendali';
           remStatus.style.color = 'var(--accent-teal)';
         }
+
+        // Hitung & Render Rata-Rata Daily, Weekly, Monthly
+        const totalCycleDays = cycleRange.totalDays;
+        const elapsedDays = getElapsedDaysInCycle(cycleRange, mData.transactions);
+        const remainingDays = Math.max(1, totalCycleDays - elapsedDays + 1);
+
+        const dailyAvgActual = totalSpent / elapsedDays;
+        const weeklyAvgActual = dailyAvgActual * 7;
+        const monthlyTotalActual = totalSpent;
+
+        const safeDailyBudget = totalPagu / totalCycleDays;
+        const safeRemainingDaily = Math.max(0, totalRemaining) / remainingDays;
+        const safeWeeklyBudget = safeDailyBudget * 7;
+
+        document.getElementById('avgCycleDaysBadge').textContent = `${totalCycleDays} Hari Siklus`;
+        document.getElementById('avgCalcContext').textContent =
+          `Hari ke-${elapsedDays} dari ${totalCycleDays} hari siklus (${cycleRange.labelRange})`;
+
+        document.getElementById('avgDailyElapsedTag').textContent = `${elapsedDays} Hr Berjalan`;
+        document.getElementById('avgDailyVal').textContent = `${formatRp(dailyAvgActual)} / hari`;
+        document.getElementById('avgDailySub').textContent =
+          `Jatah harian pagu: ${formatRp(safeDailyBudget)} • Sisa aman: ${formatRp(safeRemainingDaily)}/hr`;
+
+        document.getElementById('avgWeeklyTag').textContent = `${(totalCycleDays / 7).toFixed(1)} Minggu`;
+        document.getElementById('avgWeeklyVal').textContent = `${formatRp(weeklyAvgActual)} / minggu`;
+        document.getElementById('avgWeeklySub').textContent =
+          `Jatah mingguan pagu: ${formatRp(safeWeeklyBudget)} / minggu`;
+
+        document.getElementById('avgMonthlyTag').textContent = `${spentPct}% Pagu`;
+        document.getElementById('avgMonthlyVal').textContent = `${formatRp(monthlyTotalActual)} / bulan`;
+        document.getElementById('avgMonthlySub').textContent =
+          `Pagu: ${formatRp(totalPagu)} • Pemasukan: ${formatRp(targetIncome)}`;
 
         // Render Visual Diagram Pie Presisi
         renderPieSection(mData, spentByPos);
@@ -3553,10 +3748,10 @@
           const store = loadStore();
           const mData = ensureMonth(store, monthPicker.value);
           mData.targetIncome = val;
-          saveStore(store, false, `Ubah target gaji: ${formatRp(val)}`);
+          saveStore(store, false, `Ubah pemasukan bulanan: ${formatRp(val)}`);
           closeTargetModal();
           render();
-          showToast(`Target sisa gaji periode diubah ke ${formatRp(val)}.`);
+          showToast(`Pemasukan bulanan periode diubah ke ${formatRp(val)}.`);
         });
 
         document.getElementById('expenseForm').addEventListener('submit', (e) => {
@@ -3750,6 +3945,9 @@
             spentByPos[t.categoryId] = (spentByPos[t.categoryId] || 0) + (Number(t.amount) || 0);
           });
 
+          const totalCycleDays = cycleRange.totalDays;
+          const elapsedDays = getElapsedDaysInCycle(cycleRange, mData.transactions);
+
           const rows = [];
           // BAGIAN 1: RINGKASAN POS ANGGARAN & TOTAL
           rows.push(`"RINGKASAN POS ANGGARAN BUKU ${curr} (${cycleRange.labelRange})"`);
@@ -3778,6 +3976,16 @@
           rows.push(`"TOTAL KESELURUHAN","",${sumPagu},${sumSpent},${sumRem},"${totalPct}"`);
           rows.push('');
 
+          // BAGIAN 1B: RATA-RATA PENGELUARAN (DAILY, WEEKLY, MONTHLY)
+          const dailyAvg = Math.round(sumSpent / elapsedDays);
+          const weeklyAvg = Math.round(dailyAvg * 7);
+          rows.push(`"RATA-RATA PENGELUARAN SIKLUS (${elapsedDays} dari ${totalCycleDays} hari)"`);
+          rows.push('Metrik,Nominal (Rp),Keterangan');
+          rows.push(`"Rata-Rata Harian (Daily)",${dailyAvg},"Dibagi ${elapsedDays} hari berjalan"`);
+          rows.push(`"Rata-Rata Mingguan (Weekly)",${weeklyAvg},"Proyeksi per 7 hari"`);
+          rows.push(`"Total Bulanan (Monthly)",${sumSpent},"Akumulasi 1 siklus aktif"`);
+          rows.push('');
+
           // BAGIAN 2: RINCIAN CATATAN PENGELUARAN HARIAN & TOTAL
           rows.push(`"RINCIAN CATATAN PENGELUARAN HARIAN BUKU ${curr} (${cycleRange.labelRange})"`);
           rows.push('Tanggal,Pos Anggaran,Keterangan,Nominal (Rp)');
@@ -3793,7 +4001,8 @@
 
           rows.push(`"TOTAL PENGELUARAN HARIAN","","",${totalDailyExpense}`);
 
-          const csvContent = '\uFEFF' + rows.join('\n');
+          const csvContent = '﻿' + rows.join('
+');
           const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
           const a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
